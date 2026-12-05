@@ -1,6 +1,9 @@
 package com.ankitkumar.foliowallet.entity;
 
+import com.ankitkumar.foliowallet.enums.Role;
+import com.ankitkumar.foliowallet.enums.UserStatus;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,10 +25,14 @@ public class AppUser {
     private String firstName;
     private String lastName;
 
+    @OneToOne(mappedBy = "user")
+    private Account account;
 
+
+    @Max(value = 10,message = "a phone number can't exceed size 10.")
     private String phone;
 
-    @Min(value = 1, message = "Age must be greater than 0")
+    @Min(value = 1, message = "age must be greater than 0.")
     private int age;
 
     @Column(nullable = false, unique = true, updatable = false)
@@ -34,11 +41,12 @@ public class AppUser {
     private String hashedPassword;
     private String address;
 
+
     private String country;
 
     @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
-    private AccountStatus accountStatus;
+    private UserStatus userStatus;
 
     @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)

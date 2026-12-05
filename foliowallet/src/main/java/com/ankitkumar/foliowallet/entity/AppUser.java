@@ -5,16 +5,17 @@ import com.ankitkumar.foliowallet.enums.UserStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.Size;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
+@AllArgsConstructor
 public class AppUser {
 
     @Id
@@ -29,7 +30,7 @@ public class AppUser {
     private Account account;
 
 
-    @Max(value = 10,message = "a phone number can't exceed size 10.")
+    @Size(min = 9,message = "provide a valid phone number.")
     private String phone;
 
     @Min(value = 1, message = "age must be greater than 0.")

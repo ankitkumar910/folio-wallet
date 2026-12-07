@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 public class UserRegisterResponseDto {
 
     private String message;
-    private  LocalDateTime createdAt = LocalDateTime.now();
+    private final   LocalDateTime createdAt = LocalDateTime.now();
     private AppUser appUser;
 
 }

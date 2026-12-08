@@ -1,6 +1,7 @@
 import { FloatingNav } from "./ui/floating-navbar";
 import { IconHome, IconMessage, IconUser } from "@tabler/icons-react";
 import LandingPage from "@/pages/LandingPage";
+import AppStatus from "./AppStatus";
 
 ("use client");
 export function Navbar() {
@@ -25,6 +26,7 @@ export function Navbar() {
 	];
 	return (
 		<div className="w-full">
+			<AppStatus />
 			<FloatingNav navItems={navItems} />
             <LandingPage/>
 		</div>

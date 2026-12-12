@@ -7,15 +7,16 @@ import com.ankitkumar.foliowallet.enums.Role;
 import com.ankitkumar.foliowallet.enums.UserStatus;
 import com.ankitkumar.foliowallet.repository.AppUserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
 public class UserService {
 
     private AppUserRepository appUserRepository;
+
+    private PasswordEncoder passwordEncoder;
 
     public UserRegisterResponseDto createUser(UserRegistrationDto userRegistrationDto) {
 
@@ -28,6 +29,7 @@ public class UserService {
                 .userStatus(UserStatus.EMAIL_VERIFICATION_PENDING)
                 .country(userRegistrationDto.getCountry())
                 .role(Role.USER)
+                .hashedPassword(passwordEncoder.encode(userRegistrationDto.getPassword()))
                 .phone(userRegistrationDto.getPhone())
                 .build();
 
@@ -35,7 +37,6 @@ public class UserService {
 
         return UserRegisterResponseDto.builder()
                 .message("User registered successfully.")
-                .createdAt(LocalDateTime.now())
                 .appUser(registeredAppUser).build();
 
     }

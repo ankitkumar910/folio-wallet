@@ -3,6 +3,8 @@ package com.ankitkumar.foliowallet.controller;
 import com.ankitkumar.foliowallet.dto.request.UserLoginRequestDto;
 import com.ankitkumar.foliowallet.dto.response.UserLoginResponseDto;
 import com.ankitkumar.foliowallet.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -19,8 +21,8 @@ public class AuthController {
     private AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<UserLoginResponseDto> userLogin(@RequestBody @Validated UserLoginRequestDto userLoginRequestDto){
-        UserLoginResponseDto userLoginResponseDto = authService.userLogin(userLoginRequestDto);
+    public ResponseEntity<UserLoginResponseDto> userLogin(@RequestBody @Validated UserLoginRequestDto userLoginRequestDto, HttpServletRequest request,HttpServletResponse response){
+        UserLoginResponseDto userLoginResponseDto = authService.userLogin(userLoginRequestDto,request,response);
 
         return ResponseEntity.ok(userLoginResponseDto);
     }

@@ -24,7 +24,7 @@ public class UserController {
         return "Hello, user!";
     }
 
-    @PostMapping("/")
+    @PostMapping("")
     public ResponseEntity<UserRegisterResponseDto> createProfile(@RequestBody @Validated UserRegistrationDto userRegistrationDto){
 
     UserRegisterResponseDto responseDto  = userService.createUser(userRegistrationDto);

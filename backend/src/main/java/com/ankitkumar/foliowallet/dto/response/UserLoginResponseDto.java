@@ -12,6 +12,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserLoginResponseDto {
-    private String accessToken;
+    private String JSESSIONID;
     private final LocalDateTime createdAt = LocalDateTime.now();
 }

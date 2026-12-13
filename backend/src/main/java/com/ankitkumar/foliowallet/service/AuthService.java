@@ -58,4 +58,20 @@ public class AuthService {
 
 
     }
+
+    public void logOut() {
+
+        SecurityContext context = SecurityContextHolder.getContext();
+
+        Authentication authentication = context.getAuthentication();
+
+        if(authentication != null && authentication.isAuthenticated()){
+
+            authentication.setAuthenticated(false);
+
+        }else {
+            throw  new UserNotFoundException("User is not authorized.");
+        }
+
+    }
 }

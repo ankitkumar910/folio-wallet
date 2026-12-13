@@ -26,4 +26,12 @@ public class AuthController {
 
         return ResponseEntity.ok(userLoginResponseDto);
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity.HeadersBuilder<?> logOut(){
+
+         authService.logOut();
+                return ResponseEntity.noContent();
+
+    }
 }

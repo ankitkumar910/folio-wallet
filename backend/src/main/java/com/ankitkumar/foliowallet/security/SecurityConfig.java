@@ -33,8 +33,9 @@ public class SecurityConfig {
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(http -> http
                         .requestMatchers("/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/users").permitAll()
-                        .requestMatchers("/users/**").authenticated()
+                        .requestMatchers(HttpMethod.POST,"/user").permitAll()
+                        .requestMatchers("/user/**").authenticated()
+                        .requestMatchers("/account/**").authenticated()
                         .requestMatchers("/auth/logout").authenticated()
                         .anyRequest().denyAll()
                 )

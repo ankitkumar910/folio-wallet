@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   motion,
   AnimatePresence,
@@ -11,14 +11,21 @@ import { NavLink } from "react-router-dom";
 
 export const FloatingNav = ({
   navItems,
-  className
+  className,
+}: {
+  navItems: {
+    name: string;
+    link: string;
+    icon?: ReactNode;
+  }[];
+  className?: string;
 }) => {
   const { scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(true);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     if (typeof current === "number") {
-      const direction = current - scrollYProgress.getPrevious();
+      const direction = current - (scrollYProgress.getPrevious() ?? 0);
 
       if (scrollYProgress.get() < 0.05) {
         setVisible(true);

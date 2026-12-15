@@ -3,7 +3,6 @@ import { IconHome, IconMessage, IconUser } from "@tabler/icons-react";
 import LandingPage from "@/pages/LandingPage";
 import AppStatus from "./AppStatus";
 
-("use client");
 export function Navbar() {
 	const navItems = [
 		{

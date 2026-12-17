@@ -8,3 +8,8 @@ export type RegisterRequest = {
     address?: string;
     country: string;
 };
+
+export type UserLoginRequest = {
+    email:string,
+    password:string
+}

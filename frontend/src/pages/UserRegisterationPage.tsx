@@ -1,7 +1,23 @@
 import { registerUser } from "@/services/authService";
 import { RegisterRequest } from "@/types/request.types";
-import { LogIn } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
+import { useState, type FormEvent } from "react";
+
+const PASSWORD_REGEX =
+	/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s])[\x21-\x7E]{8,72}$/;
+const PASSWORD_REQUIRED_MESSAGE = "Password is required.";
+const PASSWORD_PATTERN_MESSAGE =
+	"Password must be at least 8 characters long and contain an uppercase letter, a lowercase letter, a number, and a special character.";
+
+function validatePassword(value: string): string {
+	if (!value.trim()) {
+		return PASSWORD_REQUIRED_MESSAGE;
+	}
+	if (!PASSWORD_REGEX.test(value)) {
+		return PASSWORD_PATTERN_MESSAGE;
+	}
+	return "";
+}
 
 interface CountryOption {
 	label: string;
@@ -18,19 +34,27 @@ function UserRegistrationPage() {
 	const [phone, setPhone] = useState<string>('');
 	const [age, setAge] = useState<string>('');
 	const [email, setEmail] = useState<string>('');
+	const [password, setPassword] = useState<string>('');
+	const [showPassword, setShowPassword] = useState<boolean>(false);
+	const [passwordError, setPasswordError] = useState<string>('');
 	const [address, setAddress] = useState<string>('');
 	const [country, setCountry] = useState<string>('India');
 
-	function handleSubmit(e:MouseEvent) {
-		e.preventDefault()
-		const password = "Ankit@12363bbddnd";
-		const data: RegisterRequest = {
-			firstName, lastName, phone, age, email, password, address, country
+	function handleSubmit(e: FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+
+		const error = validatePassword(password);
+		if (error) {
+			setPasswordError(error);
+			return;
 		}
 
-		registerUser(data)
+		setPasswordError('');
+		const data: RegisterRequest = {
+			firstName, lastName, phone, age, email, password, address, country
+		};
 
-
+		registerUser(data);
 	}
 
 
@@ -39,7 +63,9 @@ function UserRegistrationPage() {
 
 	return (
 		<div className="flex min-h-dvh w-full items-center justify-center bg-[#F8FAFC] px-4 py-8 sm:px-6 sm:py-12">
-			<form className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+			<form
+				onSubmit={handleSubmit}
+				className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
 				<div className="flex w-full flex-col gap-5">
 					<div className="mb-1 space-y-1.5">
 						<h2 className="text-xl font-semibold tracking-tight text-[#0F2747] sm:text-2xl">
@@ -166,6 +192,61 @@ function UserRegistrationPage() {
 
 					<div className="flex w-full flex-col gap-2">
 						<label
+							htmlFor="password"
+							className="text-sm leading-none font-medium text-[#1E293B]">
+							Password
+						</label>
+						<div className="relative">
+							<input
+								id="password"
+								name="password"
+								type={showPassword ? "text" : "password"}
+								autoComplete="new-password"
+								value={password}
+								onChange={(e) => {
+									const nextValue = e.target.value;
+									setPassword(nextValue);
+									if (passwordError) {
+										setPasswordError(validatePassword(nextValue));
+									}
+								}}
+								onBlur={() => {
+									if (password) {
+										setPasswordError(validatePassword(password));
+									}
+								}}
+								minLength={8}
+								maxLength={72}
+								placeholder="Create a strong password"
+								aria-invalid={Boolean(passwordError)}
+								aria-describedby={passwordError ? "password-error" : "password-hint"}
+								className={`h-11 w-full min-w-0 rounded-md border bg-white py-2 pr-10 pl-3 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:ring-2 sm:text-sm ${passwordError
+										? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/30"
+										: "border-slate-300 focus-visible:border-[#2563EB] focus-visible:ring-[#2563EB]/30"
+									}`}
+								required
+							/>
+							<button
+								type="button"
+								onClick={() => setShowPassword((prev) => !prev)}
+								aria-label={showPassword ? "Hide password" : "Show password"}
+								className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-slate-400 transition-colors hover:text-slate-600">
+								{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+							</button>
+						</div>
+						{passwordError ? (
+							<p id="password-error" className="text-xs leading-normal text-red-600">
+								{passwordError}
+							</p>
+						) : (
+							<p id="password-hint" className="text-xs leading-normal text-slate-500">
+								8–72 characters with uppercase, lowercase, number, and special character.
+							</p>
+						)}
+					</div>
+
+					<div className="flex w-full flex-col gap-2">
+						<label
 							htmlFor="address"
 							className="text-sm leading-none font-medium text-[#1E293B]">
 							Address
@@ -209,10 +290,6 @@ function UserRegistrationPage() {
 
 					<div className="flex flex-col gap-3 pt-1">
 						<button
-
-							onClick={(e)=>{
-								handleSubmit(e)
-							}}
 							type="submit"
 							className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#2563EB] px-4 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:outline-none">
 							Create account

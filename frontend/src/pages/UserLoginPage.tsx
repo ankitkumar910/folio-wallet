@@ -1,6 +1,25 @@
+import { userLogin } from "@/services/authService";
+import { UserLoginRequest } from "@/types/request.types";
 import { ShieldCheck } from "lucide-react";
+import { MouseEvent, useState } from "react";
 
 function UserLoginPage() {
+
+	const [email, setEmail] = useState<string>('');
+	const [password, setPassword] = useState<string>('');
+
+	async function handleSubmit(e: MouseEvent) {
+		e.preventDefault()
+
+		const loginFormData: UserLoginRequest = { email, password };
+
+		const sessonId = await userLogin(loginFormData);
+		console.log('sessionId', sessonId)
+
+		if (sessonId != '') alert("succes.")
+		else alert("not logged in.")
+	}
+
 	return (
 		<div className="flex min-h-dvh w-full items-center justify-center bg-[#F8FAFC] px-4 py-8 sm:px-6 sm:py-12">
 			<form className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -24,6 +43,10 @@ function UserLoginPage() {
 							id="email"
 							name="email"
 							type="email"
+							value={email}
+							onChange={(e) => {
+								setEmail(e.currentTarget.value)
+							}}
 							autoComplete="email"
 							placeholder="you@example.com"
 							className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
@@ -49,6 +72,10 @@ function UserLoginPage() {
 							id="password"
 							name="password"
 							type="password"
+							value={password}
+							onChange={(e) => {
+								setPassword(e.currentTarget.value)
+							}}
 							autoComplete="current-password"
 							placeholder="Enter your password"
 							className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
@@ -58,6 +85,10 @@ function UserLoginPage() {
 
 					<button
 						type="submit"
+
+						onClick={(e) => {
+							handleSubmit(e);
+						}}
 						className="mt-1 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#2563EB] px-4 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:outline-none">
 						Sign in
 					</button>

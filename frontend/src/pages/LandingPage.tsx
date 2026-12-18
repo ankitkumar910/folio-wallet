@@ -1,28 +1,22 @@
-import {
-	ArrowDownLeft,
-	ArrowRight,
-	ArrowUpRight,
-	CheckCircle2,
-	ShieldCheck,
-	Wallet,
-} from "lucide-react";
+import WalletPreview from "@/components/WalletPreview";
+import { ArrowRight, CheckCircle2, Wallet } from "lucide-react";
 
 function LandingPage() {
 	return (
 		<div className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
 			<section className="border-b border-slate-200 bg-[#F8FAFC]">
-				<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-					<div>
-						<h1 className="max-w-xl text-4xl font-bold leading-tight tracking-tight text-[#0F2747] sm:text-5xl">
+				<div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+					<div className="lg:col-span-6">
+						<h1 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-[#0F2747] sm:text-4xl lg:text-5xl">
 							Your money, your control.
 						</h1>
 
-						<p className="mt-5 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+						<p className="mt-4 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
 							Manage your balance, transfer funds, and review every transaction
 							from one straightforward wallet.
 						</p>
 
-						<div className="mt-8 flex flex-wrap gap-3">
+						<div className="mt-7 flex flex-wrap gap-3">
 							<a
 								href="/register"
 								className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#2563EB] px-6 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]">
@@ -37,7 +31,7 @@ function LandingPage() {
 							</a>
 						</div>
 
-						<div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
+						<div className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-slate-600">
 							<span className="flex items-center gap-2">
 								<CheckCircle2 size={16} className="text-[#10B981]" />
 								Direct transfers
@@ -53,111 +47,16 @@ function LandingPage() {
 						</div>
 					</div>
 
-					<div className="mx-auto w-full max-w-md rounded-[4px] border border-slate-200 bg-white">
-						<div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-							<div className="flex items-center gap-3">
-								<div className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-[#0F2747] text-white">
-									<Wallet size={18} />
-								</div>
-								<div>
-									<p className="text-sm font-semibold text-[#0F2747]">
-										FolioWallet
-									</p>
-									<p className="text-xs text-slate-500">Personal wallet</p>
-								</div>
-							</div>
-							<ShieldCheck className="text-[#10B981]" size={20} />
-						</div>
-
-						<div className="bg-[#0F2747] px-5 py-6 text-white">
-							<p className="text-xs text-slate-300">Total available balance</p>
-							<p className="mt-1.5 font-mono text-3xl font-semibold tracking-tight tabular-nums">
-								₹84,250.00
-							</p>
-							<div className="mt-6 flex items-end justify-between border-t border-white/15 pt-4">
-								<div>
-									<p className="text-xs text-slate-300">Account holder</p>
-									<p className="mt-0.5 text-sm font-medium">Alex Morgan</p>
-								</div>
-								<span className="font-mono text-xs text-slate-300">
-									FW-4092-8810
-								</span>
-							</div>
-						</div>
-
-						<div className="grid grid-cols-2 divide-x divide-slate-200 border-b border-slate-200">
-							<div className="px-5 py-4">
-								<p className="text-sm font-semibold text-[#0F2747]">
-									Send money
-								</p>
-								<p className="mt-0.5 text-xs text-slate-500">
-									Transfer to another wallet
-								</p>
-							</div>
-							<div className="px-5 py-4">
-								<p className="text-sm font-semibold text-[#0F2747]">
-									Receive money
-								</p>
-								<p className="mt-0.5 text-xs text-slate-500">
-									Accept incoming funds
-								</p>
-							</div>
-						</div>
-
-						<div className="px-5 py-4">
-							<div className="mb-3 flex items-center justify-between">
-								<p className="text-sm font-semibold text-[#0F2747]">
-									Recent activity
-								</p>
-								<a
-									href="/login"
-									className="text-xs font-medium text-[#2563EB] hover:underline">
-									View all
-								</a>
-							</div>
-
-							<div className="divide-y divide-slate-200">
-								<div className="flex items-center justify-between py-3">
-									<div className="flex items-center gap-3">
-										<ArrowDownLeft size={16} className="text-[#10B981]" />
-										<div>
-											<p className="text-sm font-medium text-[#1E293B]">
-												Money received
-											</p>
-											<p className="text-xs text-slate-500">Today, 10:42 AM</p>
-										</div>
-									</div>
-									<p className="font-mono text-sm font-semibold text-[#10B981] tabular-nums">
-										+₹2,500.00
-									</p>
-								</div>
-
-								<div className="flex items-center justify-between py-3">
-									<div className="flex items-center gap-3">
-										<ArrowUpRight size={16} className="text-slate-500" />
-										<div>
-											<p className="text-sm font-medium text-[#1E293B]">
-												Money sent
-											</p>
-											<p className="text-xs text-slate-500">
-												Yesterday, 4:20 PM
-											</p>
-										</div>
-									</div>
-									<p className="font-mono text-sm font-semibold text-[#1E293B] tabular-nums">
-										-₹850.00
-									</p>
-								</div>
-							</div>
-						</div>
+					<div className="lg:col-span-6">
+						<WalletPreview />
 					</div>
 				</div>
 			</section>
 
-			<section id="features" className="border-b border-slate-200 bg-white py-20">
+			<section id="features" className="border-b border-slate-200 bg-white py-14 sm:py-16 lg:py-20">
 				<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 					<div className="max-w-2xl">
-						<h2 className="text-3xl font-bold tracking-tight text-[#0F2747]">
+						<h2 className="text-2xl font-bold tracking-tight text-[#0F2747] sm:text-3xl">
 							Everything your money needs.
 						</h2>
 						<p className="mt-3 text-base leading-7 text-slate-600">
@@ -166,7 +65,7 @@ function LandingPage() {
 						</p>
 					</div>
 
-					<div className="mt-12 grid divide-y divide-slate-200 border-y border-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+					<div className="mt-10 grid divide-y divide-slate-200 border-y border-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
 						<div className="py-6 md:pr-8">
 							<h3 className="text-base font-semibold text-[#0F2747]">
 								Quick transfers
@@ -200,10 +99,10 @@ function LandingPage() {
 				</div>
 			</section>
 
-			<section className="border-b border-slate-200 bg-[#F8FAFC] py-20">
-				<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+			<section className="border-b border-slate-200 bg-[#F8FAFC] py-14 sm:py-16 lg:py-20">
+				<div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
 					<div>
-						<h2 className="text-3xl font-bold leading-tight text-[#0F2747]">
+						<h2 className="text-2xl font-bold leading-tight text-[#0F2747] sm:text-3xl">
 							Your finances deserve a reliable place.
 						</h2>
 
@@ -246,17 +145,17 @@ function LandingPage() {
 						</div>
 					</div>
 
-					<div className="flex justify-center">
+					<div className="flex justify-center lg:justify-end">
 						<img
 							src="https://images.pexels.com/photos/9049690/pexels-photo-9049690.jpeg"
 							alt="Digital financial management"
-							className="h-80 w-full max-w-md rounded-[4px] border border-slate-200 object-cover sm:h-96"
+							className="h-72 w-full max-w-md rounded-[4px] border border-slate-200 object-cover sm:h-80 lg:h-96"
 						/>
 					</div>
 				</div>
 			</section>
 
-			<section className="border-b border-slate-200 bg-white px-4 py-16 sm:px-6 lg:px-8">
+			<section className="border-b border-slate-200 bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
 				<div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
 					<div>
 						<h2 className="text-2xl font-bold text-[#0F2747]">
@@ -278,8 +177,8 @@ function LandingPage() {
 
 			<footer className="bg-[#F8FAFC]">
 				<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-					<div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-						<div>
+					<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+						<div className="sm:col-span-2 lg:col-span-2">
 							<div className="flex items-center gap-2.5">
 								<div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#0F2747] text-white">
 									<Wallet size={16} />
@@ -289,7 +188,7 @@ function LandingPage() {
 								</span>
 							</div>
 
-							<p className="mt-3 max-w-xs text-sm leading-6 text-slate-600">
+							<p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">
 								A straightforward way to manage your balance, transfer funds,
 								and track your everyday finances.
 							</p>

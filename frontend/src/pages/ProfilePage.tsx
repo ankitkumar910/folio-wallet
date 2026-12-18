@@ -1,11 +1,13 @@
 import { placeholderUser } from "@/config/static.data";
 import { loadUserProfile } from "@/services/userService";
 import { AppUserDto } from "@/types/user.types";
-import { Copy, ShieldCheck } from "lucide-react";
+import { Copy, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function ProfilePage() {
 	const [user, setUser] = useState<AppUserDto>(placeholderUser);
+	const navigate = useNavigate();
 
 	useEffect(() => {
 		let cancelled = false;
@@ -39,6 +41,9 @@ function ProfilePage() {
 					<div className="flex flex-wrap items-center gap-3">
 						<button
 							type="button"
+							onClick={() => {
+								navigate('/forgot-password');
+							}}
 							className="inline-flex h-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#0F2747] bg-white px-4 text-sm font-medium text-[#0F2747] transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#0F2747] focus-visible:ring-offset-2 focus-visible:outline-none">
 							Change password
 						</button>
@@ -225,10 +230,8 @@ function ProfilePage() {
 						</div>
 
 						<div className="flex items-center gap-2 border-t border-slate-200 px-6 py-4 text-xs text-slate-600">
-							<ShieldCheck size={15} className="shrink-0 text-[#10B981]" />
-							<span>
-								Your FolioWallet profile is protected with authenticated access.
-							</span>
+							<Lock size={14} aria-hidden="true" className="shrink-0" />
+							<span>Your profile is accessible only after sign-in.</span>
 						</div>
 					</section>
 				</div>

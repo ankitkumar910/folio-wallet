@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { LockIcon, ShieldCheck } from "lucide-react";
 
 function ForgotPasswordPage() {
 	return (
@@ -55,8 +55,8 @@ function ForgotPasswordPage() {
 					</a>
 
 					<p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-slate-500">
-						<ShieldCheck size={14} className="shrink-0 text-[#10B981]" />
-						<span>Protected with authenticated session access.</span>
+						<LockIcon size={14} className="shrink-0 text-slate-500" />
+						<span className="pt-1">Protected with authenticated session access.</span>
 					</p>
 				</div>
 			</form>

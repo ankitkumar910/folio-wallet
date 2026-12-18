@@ -1,11 +1,13 @@
 import { userLogin } from "@/services/authService";
 import { UserLoginRequest } from "@/types/request.types";
-import { ShieldCheck } from "lucide-react";
+import { LockIcon, ShieldCheck } from "lucide-react";
 import { MouseEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function UserLoginPage() {
 	const [email, setEmail] = useState<string>("");
 	const [password, setPassword] = useState<string>("");
+	const naviagter = useNavigate();
 
 	async function handleSubmit(e: MouseEvent) {
 		e.preventDefault();
@@ -15,7 +17,10 @@ function UserLoginPage() {
 		const sessonId = await userLogin(loginFormData);
 		console.log("sessionId", sessonId);
 
-		if (sessonId != "") alert("succes.");
+		if (sessonId != "") {
+			alert("succes.");
+			naviagter('/you');
+		}
 		else alert("not logged in.");
 	}
 
@@ -110,8 +115,8 @@ function UserLoginPage() {
 					</button>
 
 					<p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-slate-500">
-						<ShieldCheck size={14} className="shrink-0 text-[#10B981]" />
-						<span>Protected with authenticated session access.</span>
+						<LockIcon size={13} className="shrink-0 text-slate-500" />
+						<span className="text-center pt-1">Protected with authenticated session access.</span>
 					</p>
 				</div>
 			</form>

@@ -34,6 +34,7 @@ export async function userLogin(loginFormData: UserLoginRequest) {
 		const response = await axios.post<UserLoginResponse>(
 			API_BASE_URL + loginEndpint,
 			loginFormData,
+			{ withCredentials: true } // manages cookie
 		);
 
 		console.log("response", response);

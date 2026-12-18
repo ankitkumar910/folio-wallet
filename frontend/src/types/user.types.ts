@@ -24,3 +24,25 @@ export type User = {
 	createdAt: string;
 	updatedAt: string | null;
 };
+
+export type UserProfileStatus =
+	| "ACTIVE"
+	| "INACTIVE"
+	| "SUSPENDED"
+	| "BLOCKED"
+	| "EMAIL_VERIFICATION_PENDING";
+
+export type AppUserDto = {
+	firstName: string;
+	lastName: string;
+	accountNumber: string;
+	address: string;
+	phone: string;
+	age: number;
+	email: string;
+	country: string;
+	userStatus: UserProfileStatus;
+	role: string;
+	createdAt: string;
+	updatedAt: string | null;
+};

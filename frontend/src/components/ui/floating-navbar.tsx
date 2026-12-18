@@ -1,89 +1,52 @@
-"use client";
-import { useState, type ReactNode } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "motion/react";
+import { type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { NavLink } from "react-router-dom";
 
 export const FloatingNav = ({
-  navItems,
-  className,
+	navItems,
+	className,
 }: {
-  navItems: {
-    name: string;
-    link: string;
-    icon?: ReactNode;
-  }[];
-  className?: string;
+	navItems: {
+		name: string;
+		link: string;
+		icon?: ReactNode;
+	}[];
+	className?: string;
 }) => {
-  const { scrollYProgress } = useScroll();
-  const [visible, setVisible] = useState(true);
+	return (
+		<header
+			className={cn(
+				"sticky top-0 z-50 w-full border-b border-slate-200 bg-white",
+				className,
+			)}>
+			<div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+				<NavLink
+					to="/"
+					className="text-lg font-semibold tracking-tight text-[#0F2747]">
+					FolioWallet
+				</NavLink>
 
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      const direction = current - (scrollYProgress.getPrevious() ?? 0);
+				<nav className="flex items-center gap-1 sm:gap-2">
+					{navItems.map((navItem, idx) => (
+						<a
+							key={`link-${idx}`}
+							href={navItem.link}
+							aria-label={navItem.name}
+							className="flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-sm font-medium text-[#1E293B] transition-colors hover:bg-[#F8FAFC] hover:text-[#2563EB]">
+							<span className="block sm:hidden">{navItem.icon}</span>
+							<span className="hidden sm:block">{navItem.name}</span>
+						</a>
+					))}
 
-      if (scrollYProgress.get() < 0.05) {
-        setVisible(true);
-      } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }
-    }
-  });
+					<div className="mx-1 h-4 w-px bg-slate-200" />
 
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        initial={{
-          opacity: 1,
-          y: -100,
-        }}
-        animate={{
-          y: visible ? 0 : -100,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{
-          duration: 0.2,
-        }}
-        className={cn(
-          "flex max-w-fit fixed top-10 inset-x-0 mx-auto z-[5000] items-center justify-center",
-          className
-        )}>
-        <div
-          className="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/80 px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur-md dark:border-white/10 dark:bg-black/50">
-          {/* Nav items container */}
-          <div className="flex items-center gap-1">
-            {navItems.map((navItem, idx) => (
-              <a
-                key={`link-${idx}`}
-                href={navItem.link}
-                className={cn(
-                  "relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
-                )}>
-                <span className="block sm:hidden">{navItem.icon}</span>
-                <span className="hidden sm:block">{navItem.name}</span>
-              </a>
-            ))}
-          </div>
-
-          {/* Divider */}
-          <div className="h-5 w-px bg-neutral-200 dark:bg-white/10" />
-
-          {/* CTA Button */}
-          <NavLink to={"/login"}
-            className="relative rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-neutral-800 hover:shadow-lg hover:shadow-neutral-900/20 dark:bg-white dark:text-black dark:hover:bg-neutral-100 dark:hover:shadow-white/20">
-            <span>Login</span>
-          </NavLink>
-        </div>
-      </motion.div>
-    </AnimatePresence>
-  );
+					<NavLink
+						to="/login"
+						className="rounded-[4px] bg-[#2563EB] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]">
+						Login
+					</NavLink>
+				</nav>
+			</div>
+		</header>
+	);
 };

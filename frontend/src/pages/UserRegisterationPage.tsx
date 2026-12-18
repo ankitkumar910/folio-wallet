@@ -1,6 +1,6 @@
 import { registerUser } from "@/services/authService";
 import { RegisterRequest } from "@/types/request.types";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 const PASSWORD_REGEX =
@@ -25,20 +25,18 @@ interface CountryOption {
 }
 
 function UserRegistrationPage() {
-	const countries: CountryOption[] = [
-		{ label: "India", value: "India" }
-	];
+	const countries: CountryOption[] = [{ label: "India", value: "India" }];
 
-	const [firstName, setFirstName] = useState<string>('');
-	const [lastName, setLastName] = useState<string>('');
-	const [phone, setPhone] = useState<string>('');
-	const [age, setAge] = useState<string>('');
-	const [email, setEmail] = useState<string>('');
-	const [password, setPassword] = useState<string>('');
+	const [firstName, setFirstName] = useState<string>("");
+	const [lastName, setLastName] = useState<string>("");
+	const [phone, setPhone] = useState<string>("");
+	const [age, setAge] = useState<string>("");
+	const [email, setEmail] = useState<string>("");
+	const [password, setPassword] = useState<string>("");
 	const [showPassword, setShowPassword] = useState<boolean>(false);
-	const [passwordError, setPasswordError] = useState<string>('');
-	const [address, setAddress] = useState<string>('');
-	const [country, setCountry] = useState<string>('India');
+	const [passwordError, setPasswordError] = useState<string>("");
+	const [address, setAddress] = useState<string>("");
+	const [country, setCountry] = useState<string>("India");
 
 	function handleSubmit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
@@ -49,32 +47,38 @@ function UserRegistrationPage() {
 			return;
 		}
 
-		setPasswordError('');
+		setPasswordError("");
 		const data: RegisterRequest = {
-			firstName, lastName, phone, age, email, password, address, country
+			firstName,
+			lastName,
+			phone,
+			age,
+			email,
+			password,
+			address,
+			country,
 		};
 
 		registerUser(data);
 	}
 
-
-
-
-
 	return (
-		<div className="flex min-h-dvh w-full items-center justify-center bg-[#F8FAFC] px-4 py-8 sm:px-6 sm:py-12">
+		<div className="flex min-h-dvh w-full items-center justify-center bg-[#F8FAFC] px-4 py-8 text-[#1E293B] sm:px-6 sm:py-12">
 			<form
 				onSubmit={handleSubmit}
-				className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				className="w-full max-w-lg rounded-[4px] border border-slate-200 bg-white p-6 sm:p-8">
 				<div className="flex w-full flex-col gap-5">
-					<div className="mb-1 space-y-1.5">
-						<h2 className="text-xl font-semibold tracking-tight text-[#0F2747] sm:text-2xl">
-
-							<span>{firstName && <span className="small text-[#2563EB]">Hi, {firstName} 👋 <br /></span>}</span>
+					<div className="space-y-1.5 border-b border-slate-200 pb-4">
+						{firstName && (
+							<p className="text-sm font-medium text-[#2563EB]">
+								Hi, {firstName}
+							</p>
+						)}
+						<h1 className="text-xl font-semibold tracking-tight text-[#0F2747] sm:text-2xl">
 							Create your account
-						</h2>
-						<p className="text-sm text-slate-500">
-							Enter your details to get started with FolioWallet.
+						</h1>
+						<p className="text-sm text-slate-600">
+							Enter your details to register for FolioWallet.
 						</p>
 					</div>
 
@@ -92,10 +96,10 @@ function UserRegistrationPage() {
 								autoComplete="name"
 								value={firstName}
 								onChange={(e) => {
-									setFirstName(e.target.value)
+									setFirstName(e.target.value);
 								}}
 								placeholder="John"
-								className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+								className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 								required
 							/>
 						</div>
@@ -113,10 +117,10 @@ function UserRegistrationPage() {
 								autoComplete="family-name"
 								value={lastName}
 								onChange={(e) => {
-									setLastName(e.target.value)
+									setLastName(e.target.value);
 								}}
 								placeholder="Doe"
-								className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+								className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 							/>
 						</div>
 					</div>
@@ -136,10 +140,10 @@ function UserRegistrationPage() {
 								autoComplete="tel"
 								value={phone}
 								onChange={(e) => {
-									setPhone(e.target.value)
+									setPhone(e.target.value);
 								}}
 								placeholder="9876543210"
-								className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+								className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 							/>
 							<p className="text-left text-xs leading-normal text-slate-500">
 								10 digits, without country code.
@@ -160,10 +164,10 @@ function UserRegistrationPage() {
 								min={1}
 								value={age}
 								onChange={(e) => {
-									setAge(e.target.value)
+									setAge(e.target.value);
 								}}
 								placeholder="21"
-								className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+								className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 								required
 							/>
 						</div>
@@ -182,10 +186,10 @@ function UserRegistrationPage() {
 							autoComplete="email"
 							value={email}
 							onChange={(e) => {
-								setEmail(e.target.value)
+								setEmail(e.target.value);
 							}}
 							placeholder="you@example.com"
-							className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+							className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 							required
 						/>
 					</div>
@@ -219,28 +223,36 @@ function UserRegistrationPage() {
 								maxLength={72}
 								placeholder="Create a strong password"
 								aria-invalid={Boolean(passwordError)}
-								aria-describedby={passwordError ? "password-error" : "password-hint"}
-								className={`h-11 w-full min-w-0 rounded-md border bg-white py-2 pr-10 pl-3 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:ring-2 sm:text-sm ${passwordError
-										? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/30"
-										: "border-slate-300 focus-visible:border-[#2563EB] focus-visible:ring-[#2563EB]/30"
-									}`}
+								aria-describedby={
+									passwordError ? "password-error" : "password-hint"
+								}
+								className={`h-11 w-full min-w-0 rounded-[4px] border bg-white py-2 pr-10 pl-3 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:ring-2 sm:text-sm ${
+									passwordError
+										? "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/25"
+										: "border-slate-300 focus-visible:border-[#2563EB] focus-visible:ring-[#2563EB]/25"
+								}`}
 								required
 							/>
 							<button
 								type="button"
 								onClick={() => setShowPassword((prev) => !prev)}
 								aria-label={showPassword ? "Hide password" : "Show password"}
-								className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-slate-400 transition-colors hover:text-slate-600">
+								className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-slate-500 transition-colors hover:text-[#1E293B]">
 								{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
 							</button>
 						</div>
 						{passwordError ? (
-							<p id="password-error" className="text-xs leading-normal text-red-600">
+							<p
+								id="password-error"
+								className="text-xs leading-normal text-red-600">
 								{passwordError}
 							</p>
 						) : (
-							<p id="password-hint" className="text-xs leading-normal text-slate-500">
-								8–72 characters with uppercase, lowercase, number, and special character.
+							<p
+								id="password-hint"
+								className="text-xs leading-normal text-slate-500">
+								8–72 characters with uppercase, lowercase, number, and special
+								character.
 							</p>
 						)}
 					</div>
@@ -258,10 +270,10 @@ function UserRegistrationPage() {
 							autoComplete="street-address"
 							value={address}
 							onChange={(e) => {
-								setAddress(e.target.value)
+								setAddress(e.target.value);
 							}}
 							placeholder="House no., street, city"
-							className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base shadow-xs outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm"
+							className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none placeholder:text-slate-400 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm"
 						/>
 					</div>
 
@@ -277,9 +289,9 @@ function UserRegistrationPage() {
 							autoComplete="country-name"
 							value={country}
 							onChange={(e) => {
-								setCountry(e.target.value)
+								setCountry(e.target.value);
 							}}
-							className="h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] shadow-xs outline-none focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 sm:text-sm">
+							className="h-11 w-full min-w-0 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-base text-[#1E293B] outline-none focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 sm:text-sm">
 							{countries.map((country) => (
 								<option key={country.value} value={country.value}>
 									{country.label}
@@ -291,24 +303,19 @@ function UserRegistrationPage() {
 					<div className="flex flex-col gap-3 pt-1">
 						<button
 							type="submit"
-							className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#2563EB] px-4 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:outline-none">
+							className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[4px] bg-[#2563EB] px-4 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:outline-none">
 							Create account
 						</button>
 					</div>
 
-					<div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-sm text-slate-500">
+					<div className="flex flex-wrap items-center justify-center gap-1.5 border-t border-slate-200 pt-4 text-sm text-slate-600">
 						<span>Already have an account?</span>
 						<a
 							href="/login"
-							className="inline-flex items-center gap-1 font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]">
-							<LogIn size={15} />
+							className="font-medium text-[#2563EB] hover:underline">
 							Sign in
 						</a>
 					</div>
-
-					<p className="text-center text-xs text-slate-400">
-						Your information is securely handled by FolioWallet.
-					</p>
 				</div>
 			</form>
 		</div>

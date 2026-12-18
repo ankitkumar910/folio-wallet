@@ -10,3 +10,4 @@ export type UserLoginResponse = {
 	JESSIONID: string;
 	createdAt: Date | null;
 };
+

@@ -1,5 +1,5 @@
 import { FloatingNav } from "./ui/floating-navbar";
-import { IconHome, IconMessage, IconUser } from "@tabler/icons-react";
+import { Info, LayoutDashboard, Mail } from "lucide-react";
 import LandingPage from "@/pages/LandingPage";
 import AppStatus from "./AppStatus";
 
@@ -8,29 +8,27 @@ export function Navbar() {
 		{
 			name: "Dashboard",
 			link: "/dashboard",
-			icon: <IconHome className="h-4 w-4 text-neutral-500 dark:text-white" />,
+			icon: <LayoutDashboard size={16} className="text-[#1E293B]" />,
 		},
 		{
 			name: "About Us",
 			link: "/about-us",
-			icon: <IconUser className="h-4 w-4 text-neutral-500 dark:text-white" />,
+			icon: <Info size={16} className="text-[#1E293B]" />,
 		},
 		{
 			name: "Contact Us",
 			link: "/contact-us",
-			icon: (
-				<IconMessage className="h-4 w-4 text-neutral-500 dark:text-white" />
-			),
+			icon: <Mail size={16} className="text-[#1E293B]" />,
 		},
 	];
+
 	return (
 		<div className="w-full">
 			<AppStatus />
 			<FloatingNav navItems={navItems} />
-            <LandingPage/>
+			<LandingPage />
 		</div>
 	);
 }
-
 
 export default Navbar;

@@ -1,268 +1,245 @@
 import {
-	ArrowRight,
-	ShieldCheck,
-	Zap,
-	Wallet,
-	ArrowUpRight,
 	ArrowDownLeft,
+	ArrowRight,
+	ArrowUpRight,
 	CheckCircle2,
-	Smartphone,
-	ChevronsDown,
+	ShieldCheck,
+	Wallet,
 } from "lucide-react";
 
 function LandingPage() {
 	return (
 		<div className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
-			{/* Hero */}
-			<section className="relative overflow-hidden">
-				<div className="absolute -right-40 -top-32 h-[500px] w-[500px] rounded-full bg-blue-100/60 blur-3xl" />
-				<div className="absolute -left-40 top-60 h-[350px] w-[350px] rounded-full bg-emerald-100/40 blur-3xl" />
-
-				<div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2 lg:px-8 lg:py-32">
+			<section className="border-b border-slate-200 bg-[#F8FAFC]">
+				<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
 					<div>
-						<h1 className="max-w-xl text-5xl font-bold leading-[1.12] tracking-tight text-[#0F2747] md:text-6xl">
-							<span className="text-blue-900 pb-1"> Your money,</span>
-							<br />
-							<span className="text-blue-900 ">
-								Your <span className="text-amber-300 text-7xl">Control.</span>
-							</span>
+						<h1 className="max-w-xl text-4xl font-bold leading-tight tracking-tight text-[#0F2747] sm:text-5xl">
+							Your money, your control.
 						</h1>
 
-						<p className="mt-7 max-w-lg text-lg leading-8 text-slate-500">
-							Manage your money, transfer funds, and track every transaction
-							from one simple wallet. A smarter way to stay on top of your
-							finances.
+						<p className="mt-5 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+							Manage your balance, transfer funds, and review every transaction
+							from one straightforward wallet.
 						</p>
 
-						<div className="mt-9 flex flex-wrap gap-4">
+						<div className="mt-8 flex flex-wrap gap-3">
 							<a
 								href="/register"
-								className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 font-semibold text-white shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700">
-								Get started <ArrowRight size={18} />
+								className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#2563EB] px-6 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]">
+								Get started
+								<ArrowRight size={16} />
 							</a>
 
 							<a
 								href="#features"
-								className="inline-flex items-center gap-2 rounded-full border-0  border-b-slate-200 bg-white px-7 py-4 font-semibold text-[#0F2747] transition hover:bg-slate-50">
-								Explore features <ChevronsDown />
+								className="inline-flex h-11 items-center rounded-[4px] border border-[#0F2747] bg-white px-6 text-sm font-medium text-[#0F2747] transition-colors hover:bg-slate-50">
+								Explore features
 							</a>
 						</div>
 
-						<div className="mt-10 flex flex-wrap  gap-6 text-sm text-slate-500">
+						<div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
 							<span className="flex items-center gap-2">
-								<CheckCircle2 size={17} className="text-emerald-500" />
-								Easy transfers
+								<CheckCircle2 size={16} className="text-[#10B981]" />
+								Direct transfers
 							</span>
 							<span className="flex items-center gap-2">
-								<CheckCircle2 size={17} className="text-emerald-500" />
-								Real-time tracking
+								<CheckCircle2 size={16} className="text-[#10B981]" />
+								Live balance tracking
 							</span>
 							<span className="flex items-center gap-2">
-								<CheckCircle2 size={17} className="text-emerald-500" />
-								Secure access
+								<CheckCircle2 size={16} className="text-[#10B981]" />
+								Protected access
 							</span>
 						</div>
 					</div>
 
-					{/* Wallet preview */}
-					<div className="relative mx-auto w-full max-w-md">
-						<div className="absolute -inset-5 rounded-[35px] rotate-45 hover:rotate-0 blur-2xl" />
-
-						<div className="relative rounded-[28px] border border-white bg-white p-5 shadow-2xl shadow-slate-300/50">
-							<div className="flex items-center justify-between">
-								<div className="flex items-center gap-3">
-									<div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F2747] text-white">
-										<Wallet size={22} />
-									</div>
-									<div>
-										<p className="font-bold text-[#0F2747]">FolioWallet</p>
-										<p className="text-xs text-slate-400">Personal wallet</p>
-									</div>
+					<div className="mx-auto w-full max-w-md rounded-[4px] border border-slate-200 bg-white">
+						<div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+							<div className="flex items-center gap-3">
+								<div className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-[#0F2747] text-white">
+									<Wallet size={18} />
 								</div>
-								<ShieldCheck className="text-emerald-500" size={23} />
-							</div>
-
-							<div className="mt-7 rounded-2xl bg-gradient-to-br from-[#0F2747] to-[#2563EB] p-6 text-white">
-								<p className="text-sm text-blue-100">Total available balance</p>
-								<h2 className="mt-2 text-4xl font-bold tracking-tight">
-									₹84,250.00
-								</h2>
-								<div className="mt-7 flex items-end justify-between">
-									<div>
-										<p className="text-xs text-blue-200">ACCOUNT HOLDER</p>
-										<p className="mt-1 font-medium">Alex Morgan</p>
-									</div>
-									<Wallet size={28} className="text-blue-200" />
+								<div>
+									<p className="text-sm font-semibold text-[#0F2747]">
+										FolioWallet
+									</p>
+									<p className="text-xs text-slate-500">Personal wallet</p>
 								</div>
 							</div>
+							<ShieldCheck className="text-[#10B981]" size={20} />
+						</div>
 
-							<div className="mt-6 grid grid-cols-2 gap-4">
-								<div className="rounded-xl bg-blue-50 p-4">
-									<div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
-										<ArrowUpRight size={20} />
+						<div className="bg-[#0F2747] px-5 py-6 text-white">
+							<p className="text-xs text-slate-300">Total available balance</p>
+							<p className="mt-1.5 font-mono text-3xl font-semibold tracking-tight tabular-nums">
+								₹84,250.00
+							</p>
+							<div className="mt-6 flex items-end justify-between border-t border-white/15 pt-4">
+								<div>
+									<p className="text-xs text-slate-300">Account holder</p>
+									<p className="mt-0.5 text-sm font-medium">Alex Morgan</p>
+								</div>
+								<span className="font-mono text-xs text-slate-300">
+									FW-4092-8810
+								</span>
+							</div>
+						</div>
+
+						<div className="grid grid-cols-2 divide-x divide-slate-200 border-b border-slate-200">
+							<div className="px-5 py-4">
+								<p className="text-sm font-semibold text-[#0F2747]">
+									Send money
+								</p>
+								<p className="mt-0.5 text-xs text-slate-500">
+									Transfer to another wallet
+								</p>
+							</div>
+							<div className="px-5 py-4">
+								<p className="text-sm font-semibold text-[#0F2747]">
+									Receive money
+								</p>
+								<p className="mt-0.5 text-xs text-slate-500">
+									Accept incoming funds
+								</p>
+							</div>
+						</div>
+
+						<div className="px-5 py-4">
+							<div className="mb-3 flex items-center justify-between">
+								<p className="text-sm font-semibold text-[#0F2747]">
+									Recent activity
+								</p>
+								<a
+									href="/login"
+									className="text-xs font-medium text-[#2563EB] hover:underline">
+									View all
+								</a>
+							</div>
+
+							<div className="divide-y divide-slate-200">
+								<div className="flex items-center justify-between py-3">
+									<div className="flex items-center gap-3">
+										<ArrowDownLeft size={16} className="text-[#10B981]" />
+										<div>
+											<p className="text-sm font-medium text-[#1E293B]">
+												Money received
+											</p>
+											<p className="text-xs text-slate-500">Today, 10:42 AM</p>
+										</div>
 									</div>
-									<p className="font-semibold text-[#0F2747]">Send Money</p>
-									<p className="mt-1 text-xs text-slate-500">
-										Transfer instantly
+									<p className="font-mono text-sm font-semibold text-[#10B981] tabular-nums">
+										+₹2,500.00
 									</p>
 								</div>
 
-								<div className="rounded-xl bg-emerald-50 p-4">
-									<div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white">
-										<ArrowDownLeft size={20} />
-									</div>
-									<p className="font-semibold text-[#0F2747]">Receive Money</p>
-									<p className="mt-1 text-xs text-slate-500">Get paid easily</p>
-								</div>
-							</div>
-
-							<div className="mt-7">
-								<div className="mb-4 flex items-center justify-between">
-									<p className="font-bold text-[#0F2747]">Recent activity</p>
-									<span className="text-xs font-semibold text-blue-600">
-										View all
-									</span>
-								</div>
-
-								<div className="space-y-4">
-									<div className="flex items-center justify-between">
-										<div className="flex items-center gap-3">
-											<div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-												<ArrowDownLeft size={19} />
-											</div>
-											<div>
-												<p className="text-sm font-semibold">Money received</p>
-												<p className="text-xs text-slate-400">
-													Today, 10:42 AM
-												</p>
-											</div>
+								<div className="flex items-center justify-between py-3">
+									<div className="flex items-center gap-3">
+										<ArrowUpRight size={16} className="text-slate-500" />
+										<div>
+											<p className="text-sm font-medium text-[#1E293B]">
+												Money sent
+											</p>
+											<p className="text-xs text-slate-500">
+												Yesterday, 4:20 PM
+											</p>
 										</div>
-										<p className="font-bold text-emerald-600">+₹2,500</p>
 									</div>
-
-									<div className="flex items-center justify-between">
-										<div className="flex items-center gap-3">
-											<div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-500">
-												<ArrowUpRight size={19} />
-											</div>
-											<div>
-												<p className="text-sm font-semibold">Money sent</p>
-												<p className="text-xs text-slate-400">
-													Yesterday, 4:20 PM
-												</p>
-											</div>
-										</div>
-										<p className="font-bold text-slate-700">-₹850</p>
-									</div>
+									<p className="font-mono text-sm font-semibold text-[#1E293B] tabular-nums">
+										-₹850.00
+									</p>
 								</div>
-							</div>
-						</div>
-
-						<div className="absolute -right-5 top-32 hidden items-center gap-3 rounded-xl border border-slate-100 bg-white p-4 shadow-xl sm:flex">
-							<div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-								<CheckCircle2 size={22} />
-							</div>
-							<div>
-								<p className="text-sm font-bold text-[#0F2747]">
-									Transfer successful
-								</p>
-								<p className="text-xs text-slate-400">Money sent securely</p>
 							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			{/* Features */}
-			<section id="features" className="bg-white py-24">
-				<div className="mx-auto max-w-7xl px-6 lg:px-8">
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="mt-4 text-4xl font-bold tracking-tight text-[#0F2747]">
+			<section id="features" className="border-b border-slate-200 bg-white py-20">
+				<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<div className="max-w-2xl">
+						<h2 className="text-3xl font-bold tracking-tight text-[#0F2747]">
 							Everything your money needs.
 						</h2>
-						<p className="mt-5 leading-7 text-slate-500">
-							Simple financial tools designed to give you more control over your
-							everyday transactions.
+						<p className="mt-3 text-base leading-7 text-slate-600">
+							Practical financial tools built to keep your everyday transactions
+							clear and organized.
 						</p>
 					</div>
 
-					<div className="mt-16 grid gap-7 md:grid-cols-3">
-						{[
-							{
-								icon: <Zap size={25} />,
-								title: "Quick Transfers",
-								description:
-									"Send money between wallets through a simple and seamless transfer experience.",
-								color: "bg-blue-50 text-blue-600",
-							},
-							{
-								icon: <ShieldCheck size={25} />,
-								title: "Security First",
-								description:
-									"Keep your account protected with secure authentication and controlled access.",
-								color: "bg-emerald-50 text-emerald-600",
-							},
-							{
-								icon: <Wallet size={25} />,
-								title: "Track Your Wallet",
-								description:
-									"Keep an eye on your balance and review your transaction history in one place.",
-								color: "bg-indigo-50 text-indigo-600",
-							},
-						].map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-2xl border border-slate-100 bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/50">
-								<div
-									className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}>
-									{feature.icon}
-								</div>
-								<h3 className="text-xl font-bold text-[#0F2747]">
-									{feature.title}
-								</h3>
-								<p className="mt-3 leading-7 text-slate-500">
-									{feature.description}
-								</p>
-							</div>
-						))}
+					<div className="mt-12 grid divide-y divide-slate-200 border-y border-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+						<div className="py-6 md:pr-8">
+							<h3 className="text-base font-semibold text-[#0F2747]">
+								Quick transfers
+							</h3>
+							<p className="mt-2 text-sm leading-6 text-slate-600">
+								Send money between wallets with clear confirmation and immediate
+								status updates.
+							</p>
+						</div>
+
+						<div className="py-6 md:px-8">
+							<h3 className="text-base font-semibold text-[#0F2747]">
+								Security first
+							</h3>
+							<p className="mt-2 text-sm leading-6 text-slate-600">
+								Keep your account protected with authenticated sessions and
+								controlled access.
+							</p>
+						</div>
+
+						<div className="py-6 md:pl-8">
+							<h3 className="text-base font-semibold text-[#0F2747]">
+								Transaction records
+							</h3>
+							<p className="mt-2 text-sm leading-6 text-slate-600">
+								Track your available balance and review incoming and outgoing
+								transfers in one place.
+							</p>
+						</div>
 					</div>
 				</div>
 			</section>
 
-			{/* Security section */}
-
-			<section className="bg-white py-24 text-[#1E293B]">
-				<div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-8">
+			<section className="border-b border-slate-200 bg-[#F8FAFC] py-20">
+				<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
 					<div>
-						<h2 className="mt-5 text-4xl font-bold leading-tight text-[#0F2747] md:text-5xl">
-							Your finances deserve a safer place.
+						<h2 className="text-3xl font-bold leading-tight text-[#0F2747]">
+							Your finances deserve a reliable place.
 						</h2>
 
-						<p className="mt-6 max-w-lg leading-8 text-slate-500">
-							Financial management should be simple, transparent, and secure.
-							FolioWallet puts account protection and transaction clarity at the
+						<p className="mt-4 max-w-lg text-base leading-7 text-slate-600">
+							Financial management should be transparent and predictable.
+							FolioWallet keeps account protection and record clarity at the
 							center of your experience.
 						</p>
 
-						<div className="mt-9 space-y-5">
+						<div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
 							{[
-								["Secure Authentication", "Protected access to your account."],
 								[
-									"Transaction Integrity",
-									"Reliable handling of wallet transfers.",
+									"Secure authentication",
+									"Protected access to your account.",
 								],
 								[
-									"Transparent Records",
-									"A clear history of your transactions.",
+									"Transaction integrity",
+									"Consistent handling of wallet transfers.",
+								],
+								[
+									"Transparent records",
+									"A clear history of every transaction.",
 								],
 							].map(([title, description]) => (
-								<div key={title} className="flex items-start gap-4">
-									<div className="rounded-full bg-emerald-50 p-2 text-emerald-600">
-										<CheckCircle2 size={20} />
-									</div>
+								<div key={title} className="flex items-start gap-3 py-4">
+									<CheckCircle2
+										size={18}
+										className="mt-0.5 shrink-0 text-[#10B981]"
+									/>
 									<div>
-										<p className="font-semibold text-[#0F2747]">{title}</p>
-										<p className="mt-1 text-sm text-slate-500">{description}</p>
+										<p className="text-sm font-semibold text-[#0F2747]">
+											{title}
+										</p>
+										<p className="mt-0.5 text-sm text-slate-600">
+											{description}
+										</p>
 									</div>
 								</div>
 							))}
@@ -272,108 +249,93 @@ function LandingPage() {
 					<div className="flex justify-center">
 						<img
 							src="https://images.pexels.com/photos/9049690/pexels-photo-9049690.jpeg"
-							alt="Secure digital financial management"
-							className="h-full w-full max-w-md rounded-3xl object-cover shadow-xl shadow-slate-200 md:h-96"
+							alt="Digital financial management"
+							className="h-80 w-full max-w-md rounded-[4px] border border-slate-200 object-cover sm:h-96"
 						/>
 					</div>
 				</div>
 			</section>
 
-			{/* CTA */}
-			<section className="bg-white px-6 py-16">
-				<div className="mx-auto max-w-4xl rounded-3xl bg-white px-6 py-10 text-center md:px-12">
-					<Smartphone className="mx-auto mb-4 text-blue-600" size={30} />
-
-					<h2 className="text-2xl font-bold text-[#0F2747] md:text-3xl">
-						Take control of your money.
-					</h2>
-
-					<p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-500">
-						Start managing your digital wallet with a simpler, more organized
-						financial experience.
-					</p>
+			<section className="border-b border-slate-200 bg-white px-4 py-16 sm:px-6 lg:px-8">
+				<div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+					<div>
+						<h2 className="text-2xl font-bold text-[#0F2747]">
+							Take control of your money.
+						</h2>
+						<p className="mt-2 max-w-lg text-sm leading-6 text-slate-600">
+							Start managing your digital wallet with a clear, organized
+							financial workspace.
+						</p>
+					</div>
 
 					<a
 						href="/register"
-						className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-						Create your account <ArrowRight size={16} />
+						className="inline-flex h-11 shrink-0 items-center rounded-[4px] bg-[#2563EB] px-6 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]">
+						Create your account
 					</a>
 				</div>
 			</section>
-			{/* Footer */}
 
-			<footer className="border-t border-slate-200 bg-gray-200/50">
-				<div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-					{/* Main footer */}
+			<footer className="bg-[#F8FAFC]">
+				<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 					<div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-						{/* Brand */}
 						<div>
-							<div className="flex items-center gap-2">
-								<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F2747] text-white">
-									<Wallet size={21} />
+							<div className="flex items-center gap-2.5">
+								<div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#0F2747] text-white">
+									<Wallet size={16} />
 								</div>
-								<span className="text-xl font-bold tracking-tight text-[#0F2747]">
-									Folio<span className="text-blue-600">Wallet</span>
+								<span className="text-lg font-bold tracking-tight text-[#0F2747]">
+									FolioWallet
 								</span>
 							</div>
 
-							<p className="mt-4 max-w-xs text-sm leading-6 text-slate-500">
-								A simpler way to manage your money, transfer funds, and stay on
-								top of your everyday finances.
+							<p className="mt-3 max-w-xs text-sm leading-6 text-slate-600">
+								A straightforward way to manage your balance, transfer funds,
+								and track your everyday finances.
 							</p>
 						</div>
 
-						{/* Product */}
 						<div>
-							<h3 className="font-semibold text-[#0F2747]">Product</h3>
-							<ul className="mt-4 space-y-3 text-sm text-slate-500">
+							<h3 className="text-sm font-semibold text-[#0F2747]">Product</h3>
+							<ul className="mt-3 space-y-2.5 text-sm text-slate-600">
 								<li>
-									<a href="/" className="transition hover:text-blue-600">
+									<a href="/" className="hover:text-[#2563EB]">
 										Home
 									</a>
 								</li>
 								<li>
-									<a
-										href="/about-us"
-										className="transition hover:text-blue-600">
+									<a href="/about-us" className="hover:text-[#2563EB]">
 										About us
 									</a>
 								</li>
 								<li>
-									<a href="/login" className="transition hover:text-blue-600">
+									<a href="/login" className="hover:text-[#2563EB]">
 										Login
 									</a>
 								</li>
 								<li>
-									<a
-										href="/register"
-										className="transition hover:text-blue-600">
+									<a href="/register" className="hover:text-[#2563EB]">
 										Create account
 									</a>
 								</li>
 							</ul>
 						</div>
 
-						{/* Support */}
 						<div>
-							<h3 className="font-semibold text-[#0F2747]">Support</h3>
-							<ul className="mt-4 space-y-3 text-sm text-slate-500">
+							<h3 className="text-sm font-semibold text-[#0F2747]">Support</h3>
+							<ul className="mt-3 space-y-2.5 text-sm text-slate-600">
 								<li>
-									<a href="/help" className="transition hover:text-blue-600">
+									<a href="/help" className="hover:text-[#2563EB]">
 										Help center
 									</a>
 								</li>
 								<li>
-									<a
-										href="/contact-us"
-										className="transition hover:text-blue-600">
+									<a href="/contact-us" className="hover:text-[#2563EB]">
 										Contact us
 									</a>
 								</li>
 								<li>
-									<a
-										href="/terms-policy"
-										className="transition hover:text-blue-600">
+									<a href="/terms-policy" className="hover:text-[#2563EB]">
 										Terms & Policy
 									</a>
 								</li>
@@ -381,9 +343,8 @@ function LandingPage() {
 						</div>
 					</div>
 
-					{/* Bottom footer */}
-					<div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-center md:flex-row">
-						<p className="text-xs text-slate-400">
+					<div className="mt-10 border-t border-slate-200 pt-6">
+						<p className="text-xs text-slate-500">
 							© {new Date().getFullYear()} FolioWallet. All rights reserved.
 						</p>
 					</div>

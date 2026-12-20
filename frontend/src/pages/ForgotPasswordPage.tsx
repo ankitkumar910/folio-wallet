@@ -1,4 +1,4 @@
-import { LockIcon, ShieldCheck } from "lucide-react";
+import { LockIcon } from "lucide-react";
 
 function ForgotPasswordPage() {
 	return (

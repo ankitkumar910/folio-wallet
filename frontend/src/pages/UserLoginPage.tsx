@@ -1,6 +1,6 @@
 import { userLogin } from "@/services/authService";
 import { UserLoginRequest } from "@/types/request.types";
-import { LockIcon, ShieldCheck } from "lucide-react";
+import { LockIcon } from "lucide-react";
 import { MouseEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 

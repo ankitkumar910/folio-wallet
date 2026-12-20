@@ -1,12 +1,13 @@
 import { placeholderUser } from "@/config/static.data";
 import { loadUserProfile } from "@/services/userService";
 import { AppUserDto } from "@/types/user.types";
-import { Copy, Lock } from "lucide-react";
+import { Copy, Lock, MoreVertical, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function ProfilePage() {
 	const [user, setUser] = useState<AppUserDto>(placeholderUser);
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -26,9 +27,61 @@ function ProfilePage() {
 	console.log("got data on profile page : ", user);
 
 	return (
-		<div className="min-h-dvh w-full bg-[#F8FAFC] px-4 py-8 text-[#1E293B] sm:px-6 lg:px-8">
-			<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-				<div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+		<div className="min-h-dvh w-full bg-[#F8FAFC] px-4 py-4 text-[#1E293B] sm:px-6 sm:py-8 lg:px-8">
+			<div className="mx-auto flex w-full max-w-5xl flex-col gap-4 sm:gap-6">
+				{/* Mobile Header: FolioWallet branding on left, three-dot options on right */}
+				<div className="relative flex items-center justify-between sm:hidden">
+					<div className="flex items-center gap-2.5">
+						<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0F2747] text-white">
+							<Wallet size={16} />
+						</div>
+						<span className="text-sm font-semibold text-[#0F2747]">
+							FolioWallet
+						</span>
+					</div>
+
+					<button
+						type="button"
+						onClick={() => setIsMenuOpen((prev) => !prev)}
+						aria-label="Profile options"
+						aria-expanded={isMenuOpen}
+						className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-slate-200 bg-white text-[#0F2747] transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:outline-none"
+					>
+						<MoreVertical size={18} />
+					</button>
+
+					{isMenuOpen && (
+						<div
+							role="menu"
+							className="absolute right-0 top-11 z-30 w-44 rounded-[4px] border border-slate-200 bg-white py-1 shadow-sm"
+						>
+							<button
+								type="button"
+								role="menuitem"
+								onClick={() => {
+									setIsMenuOpen(false);
+									navigate("/forgot-password");
+								}}
+								className="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm font-medium text-[#1E293B] transition-colors hover:bg-[#F8FAFC]"
+							>
+								Change password
+							</button>
+							<button
+								type="button"
+								role="menuitem"
+								onClick={() => {
+									setIsMenuOpen(false);
+								}}
+								className="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm font-medium text-[#2563EB] transition-colors hover:bg-[#F8FAFC]"
+							>
+								Edit profile
+							</button>
+						</div>
+					)}
+				</div>
+
+				{/* Desktop / Tablet Header */}
+				<div className="hidden border-b border-slate-200 pb-6 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4">
 					<div>
 						<h1 className="text-2xl font-semibold tracking-tight text-[#0F2747] sm:text-3xl">
 							Profile
@@ -42,7 +95,7 @@ function ProfilePage() {
 						<button
 							type="button"
 							onClick={() => {
-								navigate('/forgot-password');
+								navigate("/forgot-password");
 							}}
 							className="inline-flex h-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#0F2747] bg-white px-4 text-sm font-medium text-[#0F2747] transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#0F2747] focus-visible:ring-offset-2 focus-visible:outline-none">
 							Change password

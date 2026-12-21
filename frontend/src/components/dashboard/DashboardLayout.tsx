@@ -1,18 +1,13 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
-	Bell,
 	Check,
 	Copy,
-	CreditCard,
-	ChartNoAxesCombined,
 	Eye,
 	EyeOff,
 	History,
 	LayoutDashboard,
 	Plus,
-	QrCode,
-	Search,
 	UserRound,
 	Wallet,
 } from "lucide-react";
@@ -23,13 +18,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 const NAV_ITEMS = [
 	{ to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
 	{ to: "/dashboard/transactions", label: "History", icon: History, end: false },
-	{
-		to: "/dashboard/analytics",
-		label: "Analytics",
-		icon: ChartNoAxesCombined,
-		end: false,
-	},
-	{ to: "/dashboard/cards", label: "Cards & Limits", icon: CreditCard, end: false },
 ];
 
 const ROUTE_TITLES: Record<string, { title: string; subtitle: string }> = {
@@ -57,8 +45,6 @@ function DashboardShell() {
 		balance,
 		isBalanceVisible,
 		toggleBalanceVisibility,
-		searchQuery,
-		setSearchQuery,
 		modalMode,
 		openModal,
 		handleWalletAction,
@@ -68,7 +54,6 @@ function DashboardShell() {
 	} = useWallet();
 
 	const [copiedId, setCopiedId] = useState(false);
-	const [showNotifications, setShowNotifications] = useState(false);
 
 	const headerMeta = ROUTE_TITLES[pathname] ?? ROUTE_TITLES["/dashboard"];
 
@@ -121,16 +106,6 @@ function DashboardShell() {
 								</NavLink>
 							);
 						})}
-
-						<div className="my-2 border-t border-slate-200" />
-
-						<Link
-							to="/you"
-							className="flex w-full items-center gap-2.5 rounded-[4px] px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#F8FAFC] hover:text-[#1E293B]"
-						>
-							<UserRound size={16} />
-							<span>Profile & KYC</span>
-						</Link>
 					</nav>
 				</div>
 
@@ -159,21 +134,6 @@ function DashboardShell() {
 					<p className="mt-1 font-mono text-xs font-semibold text-[#0F2747]">
 						FW-2026-4829-01
 					</p>
-
-					<div className="mt-4">
-						<div className="flex items-center justify-between text-xs">
-							<span className="text-slate-500">Monthly limit</span>
-							<span className="font-mono font-medium tabular-nums text-[#1E293B]">
-								42%
-							</span>
-						</div>
-						<div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-[4px] bg-slate-200">
-							<div className="h-full w-[42%] rounded-[4px] bg-[#2563EB]" />
-						</div>
-						<p className="mt-1 font-mono text-[11px] text-slate-500">
-							₹42,500 / ₹1,00,000
-						</p>
-					</div>
 				</div>
 			</aside>
 
@@ -214,21 +174,6 @@ function DashboardShell() {
 						</div>
 
 						<div className="flex items-center gap-2 sm:gap-2.5">
-							<div className="relative hidden md:block md:w-60 xl:w-72">
-								<Search
-									size={14}
-									className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
-								/>
-								<input
-									type="search"
-									value={searchQuery}
-									onChange={(e) => setSearchQuery(e.target.value)}
-									placeholder="Search transactions, UPI, UTR..."
-									aria-label="Search transactions"
-									className="w-full rounded-[4px] border border-slate-200 bg-[#F8FAFC] py-1.5 pl-8 pr-3 text-xs text-[#1E293B] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none"
-								/>
-							</div>
-
 							<button
 								type="button"
 								onClick={toggleBalanceVisibility}
@@ -248,43 +193,6 @@ function DashboardShell() {
 								<Plus size={14} />
 								<span>Add money</span>
 							</button>
-
-							<div className="relative">
-								<button
-									type="button"
-									onClick={() => setShowNotifications((p) => !p)}
-									aria-label="Notifications"
-									className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-slate-200 bg-white text-[#1E293B] transition hover:bg-[#F8FAFC]"
-								>
-									<Bell size={16} />
-								</button>
-
-								{showNotifications && (
-									<div className="absolute right-0 mt-1.5 w-72 rounded-[4px] border border-slate-200 bg-white p-3 shadow-sm">
-										<p className="text-xs font-semibold text-[#0F2747]">
-											Notifications
-										</p>
-										<div className="mt-2 divide-y divide-slate-100 text-xs">
-											<div className="py-2">
-												<p className="font-medium text-[#1E293B]">
-													Received ₹2,000 from Rahul
-												</p>
-												<p className="mt-0.5 text-[11px] text-slate-500">
-													UPI · Dec 18, 10:42 AM
-												</p>
-											</div>
-											<div className="py-2">
-												<p className="font-medium text-[#1E293B]">
-													December Rent auto-pay on Dec 25
-												</p>
-												<p className="mt-0.5 text-[11px] text-slate-500">
-													₹3,000 remaining to reach target
-												</p>
-											</div>
-										</div>
-									</div>
-								)}
-							</div>
 
 							<Link
 								to="/you"
@@ -322,12 +230,12 @@ function DashboardShell() {
 				<Outlet />
 			</div>
 
-			{/* Mobile and Tablet Bottom Navigation (UPI-style 5-tab bar) */}
+			{/* Mobile and Tablet Bottom Navigation */}
 			<nav
 				aria-label="Mobile navigation"
 				className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
 			>
-				<div className="grid h-16 w-full grid-cols-5 items-center px-1">
+				<div className="grid h-16 w-full grid-cols-3 items-center px-1">
 					<NavLink
 						to="/dashboard"
 						end
@@ -355,32 +263,6 @@ function DashboardShell() {
 					>
 						<History size={19} />
 						<span className="truncate">History</span>
-					</NavLink>
-
-					{/* Prominent central Scan & Pay action */}
-					<div className="flex items-center justify-center">
-						<button
-							type="button"
-							onClick={() => openModal("send")}
-							aria-label="Scan and Pay"
-							className="-mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-sm transition active:scale-95"
-						>
-							<QrCode size={21} />
-						</button>
-					</div>
-
-					<NavLink
-						to="/dashboard/analytics"
-						className={({ isActive }) =>
-							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${
-								isActive
-									? "text-[#2563EB]"
-									: "text-slate-500 hover:text-[#1E293B]"
-							}`
-						}
-					>
-						<ChartNoAxesCombined size={19} />
-						<span className="truncate">Analytics</span>
 					</NavLink>
 
 					<NavLink

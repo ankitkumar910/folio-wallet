@@ -1,24 +1,14 @@
-import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
 	ArrowDownLeft,
 	ArrowUpRight,
 	Eye,
 	EyeOff,
-	Landmark,
-	LayoutGrid,
 	Plus,
-	QrCode,
 	Send,
 } from "lucide-react";
-import { CashflowChart } from "@/components/dashboard/CashflowChart";
-import { FolioVirtualCard } from "@/components/dashboard/FolioVirtualCard";
 import { useWallet } from "@/components/dashboard/WalletContext";
-import {
-	QUICK_CONTACTS,
-	SAVINGS_GOALS,
-	formatCurrency,
-} from "@/components/dashboard/types";
+import { formatCurrency } from "@/components/dashboard/types";
 
 export function DashboardPage() {
 	const {
@@ -26,60 +16,14 @@ export function DashboardPage() {
 		transactions,
 		isBalanceVisible,
 		toggleBalanceVisibility,
-		searchQuery,
 		openModal,
-		handleWalletAction,
 		monthlyInflow,
 		monthlyOutflow,
 		netFlow,
-		showToast,
 	} = useWallet();
 
-	const [selectedContactId, setSelectedContactId] = useState(
-		QUICK_CONTACTS[0].id,
-	);
-	const [quickAmount, setQuickAmount] = useState("500");
-
 	const masked = (val: string) => (isBalanceVisible ? val : "₹ ••••••");
-
-	const recentTransactions = useMemo(() => {
-		const q = searchQuery.trim().toLowerCase();
-		const list = q
-			? transactions.filter(
-					(tx) =>
-						tx.title.toLowerCase().includes(q) ||
-						tx.category.toLowerCase().includes(q) ||
-						tx.reference.toLowerCase().includes(q),
-				)
-			: transactions;
-		return list.slice(0, 5);
-	}, [transactions, searchQuery]);
-
-	const handleInstantContactSend = () => {
-		const amount = Number(quickAmount);
-		const contact = QUICK_CONTACTS.find((c) => c.id === selectedContactId);
-		if (!contact) return;
-		if (!Number.isFinite(amount) || amount <= 0) {
-			showToast("Enter a valid transfer amount.");
-			return;
-		}
-		if (amount > balance) {
-			showToast("Insufficient wallet balance for this transfer.");
-			return;
-		}
-		handleWalletAction({
-			mode: "send",
-			amount,
-			counterparty: `${contact.name} (${contact.handle})`,
-			note: "Instant transfer",
-		});
-	};
-
-	const primaryGoal = SAVINGS_GOALS[0];
-	const goalPct = Math.min(
-		Math.round((primaryGoal.current / primaryGoal.target) * 100),
-		100,
-	);
+	const recentTransactions = transactions.slice(0, 5);
 
 	return (
 		<main className="flex w-full flex-1 flex-col bg-[#F8FAFC] lg:min-h-0 lg:overflow-hidden">
@@ -136,135 +80,7 @@ export function DashboardPage() {
 					</div>
 				</section>
 
-				{/* C. Quick Payment Actions */}
-				<section
-					aria-label="Quick payment actions"
-					className="border-b border-slate-200 bg-white px-3 py-4"
-				>
-					<h2 className="mb-3 px-1 text-xs font-semibold text-[#1E293B]">
-						Quick payments
-					</h2>
-					<div className="grid grid-cols-5 gap-1">
-						<button
-							type="button"
-							onClick={() => openModal("send")}
-							className="flex flex-col items-center gap-1.5 rounded-[4px] py-2 text-center transition active:bg-[#F8FAFC]"
-						>
-							<span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-[#2563EB]">
-								<Send size={17} />
-							</span>
-							<span className="text-[11px] font-medium leading-tight text-[#1E293B]">
-								Send
-							</span>
-						</button>
-
-						<button
-							type="button"
-							onClick={() =>
-								showToast(
-									"Share Wallet ID FW-2026-4829-01 to request money.",
-								)
-							}
-							className="flex flex-col items-center gap-1.5 rounded-[4px] py-2 text-center transition active:bg-[#F8FAFC]"
-						>
-							<span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-[#10B981]">
-								<ArrowDownLeft size={18} />
-							</span>
-							<span className="text-[11px] font-medium leading-tight text-[#1E293B]">
-								Request
-							</span>
-						</button>
-
-						<button
-							type="button"
-							onClick={() => openModal("send")}
-							className="flex flex-col items-center gap-1.5 rounded-[4px] py-2 text-center transition active:bg-[#F8FAFC]"
-						>
-							<span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-[#0F2747]">
-								<QrCode size={18} />
-							</span>
-							<span className="text-[11px] font-medium leading-tight text-[#1E293B]">
-								Scan & Pay
-							</span>
-						</button>
-
-						<button
-							type="button"
-							onClick={() => openModal("withdraw")}
-							className="flex flex-col items-center gap-1.5 rounded-[4px] py-2 text-center transition active:bg-[#F8FAFC]"
-						>
-							<span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-[#0F2747]">
-								<Landmark size={17} />
-							</span>
-							<span className="text-[11px] font-medium leading-tight text-[#1E293B]">
-								Bank
-							</span>
-						</button>
-
-						<Link
-							to="/dashboard/cards"
-							className="flex flex-col items-center gap-1.5 rounded-[4px] py-2 text-center transition active:bg-[#F8FAFC]"
-						>
-							<span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-slate-600">
-								<LayoutGrid size={17} />
-							</span>
-							<span className="text-[11px] font-medium leading-tight text-[#1E293B]">
-								View all
-							</span>
-						</Link>
-					</div>
-				</section>
-
-				{/* D. People / Recent Contacts */}
-				<section
-					aria-label="Recent contacts"
-					className="border-b border-slate-200 bg-white py-4"
-				>
-					<div className="mb-3 flex items-center justify-between px-4">
-						<h2 className="text-xs font-semibold text-[#1E293B]">
-							People
-						</h2>
-						<button
-							type="button"
-							onClick={() => openModal("send")}
-							className="text-xs font-medium text-[#2563EB]"
-						>
-							View all
-						</button>
-					</div>
-
-					<div className="flex gap-4 overflow-x-auto px-4 pb-1">
-						{QUICK_CONTACTS.map((contact) => {
-							const isSelected = contact.id === selectedContactId;
-							return (
-								<button
-									key={contact.id}
-									type="button"
-									onClick={() => {
-										setSelectedContactId(contact.id);
-										openModal("send");
-									}}
-									className="flex shrink-0 flex-col items-center gap-1.5"
-								>
-									<span
-										className={`flex h-12 w-12 items-center justify-center rounded-full border font-mono text-xs font-semibold transition ${
-											isSelected
-												? "border-[#2563EB] bg-[#0F2747] text-white"
-												: "border-slate-200 bg-[#F8FAFC] text-[#0F2747]"
-										}`}
-									>
-										{contact.initials}
-									</span>
-									<span className="max-w-[56px] truncate text-xs text-[#1E293B]">
-										{contact.name}
-									</span>
-								</button>
-							);
-						})}
-					</div>
-				</section>
-
-				{/* E. Financial Overview (Compact Strip) */}
+				{/* Financial Overview (Compact Strip) */}
 				<section
 					aria-label="Monthly overview"
 					className="border-b border-slate-200 bg-white px-4 py-3.5"
@@ -273,12 +89,6 @@ export function DashboardPage() {
 						<h2 className="text-xs font-semibold text-[#1E293B]">
 							This month
 						</h2>
-						<Link
-							to="/dashboard/analytics"
-							className="text-xs font-medium text-[#2563EB]"
-						>
-							Analytics
-						</Link>
 					</div>
 
 					<div className="grid grid-cols-3 divide-x divide-slate-200">
@@ -443,219 +253,78 @@ export function DashboardPage() {
 					</div>
 				</section>
 
-			{/* Main Split Workspace: fits remaining viewport height on desktop */}
-			<div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 xl:grid-cols-12">
-				{/* Left / Center 8 Columns */}
-				<div className="flex min-w-0 flex-col bg-white lg:min-h-0 xl:col-span-8 xl:border-r xl:border-slate-200">
-					<div className="shrink-0 border-b border-slate-200 p-4">
-						<CashflowChart compact />
+			{/* Main Workspace: fits remaining viewport height on desktop */}
+			<div className="flex min-w-0 flex-1 flex-col bg-white lg:min-h-0">
+				{/* Recent Transactions Section */}
+				<section
+					aria-label="Recent transactions"
+					className="flex min-h-0 flex-1 flex-col p-4 sm:p-6"
+				>
+					<div className="mb-2.5 flex shrink-0 items-center justify-between gap-2">
+						<h2 className="text-sm font-semibold text-[#1E293B]">
+							Recent transactions
+						</h2>
+						<Link
+							to="/dashboard/transactions"
+							className="text-xs font-medium text-[#2563EB] hover:underline"
+						>
+							View full history
+						</Link>
 					</div>
 
-					{/* Recent Transactions Section */}
-					<section
-						aria-label="Recent transactions"
-						className="flex min-h-0 flex-1 flex-col p-4"
-					>
-						<div className="mb-2.5 flex shrink-0 items-center justify-between gap-2">
-							<h2 className="text-sm font-semibold text-[#1E293B]">
-								Recent transactions
-							</h2>
-							<Link
-								to="/dashboard/transactions"
-								className="text-xs font-medium text-[#2563EB] hover:underline"
-							>
-								View full history
-							</Link>
-						</div>
-
-						<div className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto">
-							{recentTransactions.length === 0 ? (
-								<p className="py-6 text-center text-xs text-slate-500">
-									No matching transactions found.
-								</p>
-							) : (
-								recentTransactions.map((tx) => {
-									const isIncoming = tx.direction === "in";
-									return (
-										<div
-											key={tx.id}
-											className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
-										>
-											<div className="flex min-w-0 items-center gap-3">
-												<div
-													className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border ${
-														isIncoming
-															? "border-emerald-200 bg-emerald-50 text-[#10B981]"
-															: "border-slate-200 bg-[#F8FAFC] text-[#1E293B]"
-													}`}
-												>
-													{isIncoming ? (
-														<ArrowDownLeft size={14} />
-													) : (
-														<ArrowUpRight size={14} />
-													)}
-												</div>
-												<div className="min-w-0">
-													<p className="truncate text-xs font-medium text-[#1E293B] sm:text-sm">
-														{tx.title}
-													</p>
-													<p className="truncate text-[11px] text-slate-500">
-														{tx.category} · {tx.date} · {tx.channel}
-													</p>
-												</div>
-											</div>
-
-											<span
-												className={`shrink-0 font-mono text-xs font-semibold tabular-nums sm:text-sm ${
+					<div className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto">
+						{recentTransactions.length === 0 ? (
+							<p className="py-6 text-center text-xs text-slate-500">
+								No matching transactions found.
+							</p>
+						) : (
+							recentTransactions.map((tx) => {
+								const isIncoming = tx.direction === "in";
+								return (
+									<div
+										key={tx.id}
+										className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+									>
+										<div className="flex min-w-0 items-center gap-3">
+											<div
+												className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border ${
 													isIncoming
-														? "text-[#10B981]"
-														: "text-[#1E293B]"
+														? "border-emerald-200 bg-emerald-50 text-[#10B981]"
+														: "border-slate-200 bg-[#F8FAFC] text-[#1E293B]"
 												}`}
 											>
-												{isIncoming ? "+" : "−"}
-												{formatCurrency(tx.amount)}
-											</span>
+												{isIncoming ? (
+													<ArrowDownLeft size={14} />
+												) : (
+													<ArrowUpRight size={14} />
+												)}
+											</div>
+											<div className="min-w-0">
+												<p className="truncate text-xs font-medium text-[#1E293B] sm:text-sm">
+													{tx.title}
+												</p>
+												<p className="truncate text-[11px] text-slate-500">
+													{tx.category} · {tx.date} · {tx.channel}
+												</p>
+											</div>
 										</div>
-									);
-								})
-							)}
-						</div>
-					</section>
-				</div>
 
-				{/* Right Rail 4 Columns */}
-				<div className="flex min-w-0 flex-col border-t border-slate-200 bg-white lg:min-h-0 xl:col-span-4 xl:border-t-0">
-					{/* Quick Actions & Instant Send */}
-					<section
-						aria-label="Quick actions and instant transfer"
-						className="shrink-0 border-b border-slate-200 p-4"
-					>
-						<h2 className="text-sm font-semibold text-[#1E293B]">
-							Quick actions
-						</h2>
-
-						<div className="mt-3 grid grid-cols-4 gap-2">
-							<button
-								type="button"
-								onClick={() => openModal("add")}
-								className="rounded-[4px] border border-slate-200 bg-[#F8FAFC] py-2 text-xs font-medium text-[#1E293B] transition hover:border-slate-300"
-							>
-								Add
-							</button>
-							<button
-								type="button"
-								onClick={() => openModal("send")}
-								className="rounded-[4px] border border-slate-200 bg-[#F8FAFC] py-2 text-xs font-medium text-[#1E293B] transition hover:border-slate-300"
-							>
-								Send
-							</button>
-							<Link
-								to="/dashboard/analytics"
-								className="flex items-center justify-center rounded-[4px] border border-slate-200 bg-[#F8FAFC] py-2 text-xs font-medium text-[#1E293B] transition hover:border-slate-300"
-							>
-								Analytics
-							</Link>
-							<button
-								type="button"
-								onClick={() => openModal("withdraw")}
-								className="rounded-[4px] border border-slate-200 bg-[#F8FAFC] py-2 text-xs font-medium text-[#1E293B] transition hover:border-slate-300"
-							>
-								Withdraw
-							</button>
-						</div>
-
-						<div className="mt-4 border-t border-slate-200 pt-3">
-							<p className="text-xs font-medium text-slate-500">
-								Send to contact
-							</p>
-							<div className="mt-2 grid grid-cols-4 gap-1.5">
-								{QUICK_CONTACTS.map((contact) => {
-									const isSelected = contact.id === selectedContactId;
-									return (
-										<button
-											key={contact.id}
-											type="button"
-											onClick={() =>
-												setSelectedContactId(contact.id)
-											}
-											className={`flex flex-col items-center gap-1 rounded-[4px] border p-1.5 transition ${
-												isSelected
-													? "border-[#2563EB] bg-[#F8FAFC]"
-													: "border-slate-200 bg-white hover:bg-[#F8FAFC]"
+										<span
+											className={`shrink-0 font-mono text-xs font-semibold tabular-nums sm:text-sm ${
+												isIncoming
+													? "text-[#10B981]"
+													: "text-[#1E293B]"
 											}`}
 										>
-											<span className="font-mono text-[11px] font-semibold text-[#0F2747]">
-												{contact.initials}
-											</span>
-											<span className="truncate text-[11px] text-[#1E293B]">
-												{contact.name}
-											</span>
-										</button>
-									);
-								})}
-							</div>
-
-							<div className="mt-2.5 flex gap-2">
-								<input
-									type="number"
-									min="1"
-									value={quickAmount}
-									onChange={(e) => setQuickAmount(e.target.value)}
-									aria-label="Quick transfer amount"
-									className="w-full rounded-[4px] border border-slate-200 px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-[#0F2747] focus:border-[#2563EB] focus:outline-none"
-								/>
-								<button
-									type="button"
-									onClick={handleInstantContactSend}
-									className="shrink-0 rounded-[4px] bg-[#2563EB] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700"
-								>
-									Send
-								</button>
-							</div>
-						</div>
-					</section>
-
-					{/* Virtual Card + Primary Goal Snapshot */}
-					<section
-						aria-label="Card and goal snapshot"
-						className="flex min-h-0 flex-1 flex-col justify-between gap-3 p-4"
-					>
-						<div className="flex items-center justify-between">
-							<h2 className="text-sm font-semibold text-[#1E293B]">
-								Virtual card
-							</h2>
-							<Link
-								to="/dashboard/cards"
-								className="text-xs font-medium text-[#2563EB] hover:underline"
-							>
-								Manage cards
-							</Link>
-						</div>
-
-						<FolioVirtualCard compact />
-
-						<div className="border-t border-slate-200 pt-3">
-							<div className="flex items-center justify-between text-xs">
-								<span className="font-medium text-[#1E293B]">
-									{primaryGoal.title}
-								</span>
-								<span className="font-mono font-semibold tabular-nums text-[#0F2747]">
-									{goalPct}%
-								</span>
-							</div>
-							<div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-[4px] bg-slate-200">
-								<div
-									style={{ width: `${goalPct}%` }}
-									className="h-full rounded-[4px] bg-[#10B981]"
-								/>
-							</div>
-							<p className="mt-1 font-mono text-[11px] tabular-nums text-slate-500">
-								{formatCurrency(primaryGoal.current)} /{" "}
-								{formatCurrency(primaryGoal.target)}
-							</p>
-						</div>
-					</section>
-				</div>
+											{isIncoming ? "+" : "−"}
+											{formatCurrency(tx.amount)}
+										</span>
+									</div>
+								);
+							})
+						)}
+					</div>
+				</section>
 			</div>
 			</div>
 		</main>

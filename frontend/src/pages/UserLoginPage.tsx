@@ -19,7 +19,7 @@ function UserLoginPage() {
 
 		if (sessonId != "") {
 			alert("succes.");
-			naviagter('/you');
+			naviagter('/dashboard');
 		}
 		else alert("not logged in.");
 	}

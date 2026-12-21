@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
 	Check,
 	Copy,
@@ -14,6 +14,7 @@ import {
 import { WalletProvider, useWallet } from "./WalletContext";
 import { QuickTransferModal } from "./QuickTransferModal";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import HomeUserDialoge from "../HomeUserDialoge";
 
 const NAV_ITEMS = [
 	{ to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
@@ -52,6 +53,16 @@ function DashboardShell() {
 		showToast,
 		dismissToast,
 	} = useWallet();
+
+	const userInfoPlaceHolder = {
+		name: 'Ankit Kumar',
+		email: 'ankitkr5498@x.com',
+		accountNumber: '2401660100016',
+		emailStatus: 'unverified',
+
+	}
+
+	const [userInfo, setUserInfo] = useState(userInfoPlaceHolder);
 
 	const [copiedId, setCopiedId] = useState(false);
 
@@ -144,13 +155,15 @@ function DashboardShell() {
 					<div className="flex h-14 w-full items-center justify-between gap-3 px-4 sm:px-6">
 						{/* Mobile Header: Greeting & Profile Avatar */}
 						<div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-							<Link
-								to="/you"
-								aria-label="Profile"
-								className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F2747] text-xs font-semibold text-white"
-							>
-								AK
-							</Link>
+							<HomeUserDialoge
+								userInfo={userInfo}
+								align="start"
+								UserProfileTrigger={
+									<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F2747] text-xs font-semibold text-white">
+										AK
+									</span>
+								}
+							/>
 							<div className="min-w-0">
 								<p className="truncate text-sm font-semibold text-[#0F2747]">
 									Hi, Ankit
@@ -194,15 +207,18 @@ function DashboardShell() {
 								<span>Add money</span>
 							</button>
 
-							<Link
-								to="/you"
-								className="hidden items-center gap-2 rounded-[4px]  bg-white py-1 pl-1.5 pr-2.5 transition hover:bg-[#F8FAFC] sm:flex"
-							>
-								<Avatar>
-									<AvatarImage src="https://github.com/shadcn.png" />
-									<AvatarFallback>CN</AvatarFallback>
-								</Avatar>
-							</Link>
+							<div className="hidden items-center gap-2 rounded-[4px] bg-white py-1 pl-1.5 pr-2.5 transition hover:bg-[#F8FAFC] sm:flex">
+								<HomeUserDialoge
+									userInfo={userInfo}
+									align="end"
+									UserProfileTrigger={
+										<Avatar>
+											<AvatarImage src="https://github.com/shadcn.png" />
+											<AvatarFallback>CN</AvatarFallback>
+										</Avatar>
+									}
+								/>
+							</div>
 						</div>
 					</div>
 				</header>
@@ -240,10 +256,9 @@ function DashboardShell() {
 						to="/dashboard"
 						end
 						className={({ isActive }) =>
-							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${
-								isActive
-									? "text-[#2563EB]"
-									: "text-slate-500 hover:text-[#1E293B]"
+							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${isActive
+								? "text-[#2563EB]"
+								: "text-slate-500 hover:text-[#1E293B]"
 							}`
 						}
 					>
@@ -254,10 +269,9 @@ function DashboardShell() {
 					<NavLink
 						to="/dashboard/transactions"
 						className={({ isActive }) =>
-							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${
-								isActive
-									? "text-[#2563EB]"
-									: "text-slate-500 hover:text-[#1E293B]"
+							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${isActive
+								? "text-[#2563EB]"
+								: "text-slate-500 hover:text-[#1E293B]"
 							}`
 						}
 					>
@@ -268,10 +282,9 @@ function DashboardShell() {
 					<NavLink
 						to="/you"
 						className={({ isActive }) =>
-							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${
-								isActive
-									? "text-[#2563EB]"
-									: "text-slate-500 hover:text-[#1E293B]"
+							`flex min-w-0 flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition ${isActive
+								? "text-[#2563EB]"
+								: "text-slate-500 hover:text-[#1E293B]"
 							}`
 						}
 					>

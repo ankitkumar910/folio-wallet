@@ -24,6 +24,8 @@ public class AuthController {
     public ResponseEntity<UserLoginResponseDto> userLogin(@RequestBody @Validated UserLoginRequestDto userLoginRequestDto, HttpServletRequest request,HttpServletResponse response){
         UserLoginResponseDto userLoginResponseDto = authService.userLogin(userLoginRequestDto,request,response);
 
+        response.setHeader("JSESSIONID",userLoginResponseDto.getJSESSIONID());
+
         return ResponseEntity.ok(userLoginResponseDto);
     }
 

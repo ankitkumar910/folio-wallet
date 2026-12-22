@@ -3,9 +3,7 @@ package com.ankitkumar.foliowallet.entity;
 import com.ankitkumar.foliowallet.enums.AccountStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +12,8 @@ import java.util.List;
 @Getter
 @Setter
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,8 +26,8 @@ public class Account {
     @Column(unique = true, nullable = true)
     private String accountNumber;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(nullable = false)
+    @OneToOne
+    @JoinColumn(nullable = false,unique = true)
     private AppUser user;
 
     @Size(max = 2, min = 2, message = "Please provide a valid currency code.")

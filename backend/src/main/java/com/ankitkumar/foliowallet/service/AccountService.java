@@ -2,9 +2,13 @@ package com.ankitkumar.foliowallet.service;
 
 import com.ankitkumar.foliowallet.dto.request.AccountRegistrationDto;
 import com.ankitkumar.foliowallet.dto.response.AccountRegistrationResponseDto;
+import com.ankitkumar.foliowallet.dto.response.AccountResponseDto;
 import com.ankitkumar.foliowallet.entity.Account;
+import com.ankitkumar.foliowallet.entity.AppUser;
 import com.ankitkumar.foliowallet.enums.AccountStatus;
+import com.ankitkumar.foliowallet.exception.ResourceNotFoundException;
 import com.ankitkumar.foliowallet.repository.AccountRepository;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +22,8 @@ public class AccountService {
     private final AccountRepository
             accountRepository;
 
+
+    @Transactional
     public AccountRegistrationResponseDto createAccount(AccountRegistrationDto accountRegistrationDto) {
 
         long userId = accountRegistrationDto.getUserId();
@@ -59,5 +65,28 @@ public class AccountService {
     private String generateAccountNumber(Long accountId, Long userId) {
 
         return String.format("%012d", accountId);
+    }
+
+    public AccountResponseDto getMyAccount() {
+
+        AppUser appUser = userService.findMyProfile();
+
+        long userId = appUser.getId();
+
+        Account account = accountRepository.findByUser_Id(appUser.getId()).orElseThrow(() ->  new ResourceNotFoundException("Account not found."));
+
+        AccountResponseDto accountResponseDto = AccountResponseDto
+                .builder()
+                .id(account.getId())
+                .accountNumber(account.getAccountNumber())
+                .accountStatus(account.getAccountStatus())
+                .walletId(account.getWalletId() != null ? account.getWalletId().getId() : null)
+                .currency(account.getCurrency())
+                .balance(account.getBalance())
+                .userId(account.getUser().getId())
+                .build();
+
+        return accountResponseDto;
+
     }
 }

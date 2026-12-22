@@ -30,4 +30,20 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exceptionResponseDto);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ExceptionResponseDto> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest request){
+
+        List<String> errorMessages = new ArrayList<>();
+        errorMessages.add(ex.getMessage());
+        ExceptionResponseDto exceptionResponseDto = ExceptionResponseDto.builder()
+                .messages(errorMessages)
+                .path(request.getRequestURI())
+                .build();
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exceptionResponseDto);
+    }
+
+
+
 }

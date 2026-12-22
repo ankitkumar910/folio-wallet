@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="llama3.2:3b" />
+    <option name="selectedProviderName" value="Ollama" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bd27ece0-1e2b-497c-8f07-9c7e7b424e2a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/dto/response/AccountResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/AccountController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/AccountController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/dto/response/AppUserDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/dto/response/AppUserDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/entity/Account.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/entity/Account.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/exception/UserNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/exception/ResourceNotFoundException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/repository/AccountRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/repository/AccountRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/AccountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/AccountService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ankitkumar/foliowallet/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/ankit/Downloads/foliowallet" value="3MueAZcM6oUDjGaDebLimAx6yps" />
+    </persistenceIdMap>
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="43" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Exception" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ankitkumar910&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ankitkumar910/folio-wallet.git&quot;,
+    &quot;accountId&quot;: &quot;0373d2f2-faa0-41bb-b921-047e50a7eea6&quot;
+  }
+}</component>
+  <component name="LLMProjectSettings">
+    <option name="turned_on" value="false" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.459054621086385E-82" />
+      <entry key="MS500" value="4.765995578402694E-17" />
+      <entry key="S2" value="8.308801980587603E-5" />
+      <entry key="S5" value="0.02332466223933791" />
+      <entry key="S10" value="0.15272504277180637" />
+      <entry key="S30" value="0.5606718261545568" />
+      <entry key="S60" value="1.099276009993043" />
+      <entry key="M2" value="2.4270783191451506" />
+      <entry key="M5" value="6.136701651244444" />
+      <entry key="M10" value="11.092673828612007" />
+      <entry key="M15" value="17.0070474858131" />
+      <entry key="M30" value="49.05736323882384" />
+      <entry key="H1" value="146.74690587715654" />
+      <entry key="H2" value="332.351741792236" />
+      <entry key="H4" value="604.8223230053663" />
+      <entry key="D1" value="1278.3015916665117" />
+      <entry key="W1" value="1503.183293953326" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000007" />
+      <entry key="S2" value="1.0001891348677432" />
+      <entry key="S5" value="1.0537971576103897" />
+      <entry key="S10" value="1.390717247610271" />
+      <entry key="S30" value="2.5497010983917106" />
+      <entry key="S60" value="3.518242562891314" />
+      <entry key="M2" value="4.8187408731855506" />
+      <entry key="M5" value="7.265108624172052" />
+      <entry key="M10" value="10.803975777372763" />
+      <entry key="M15" value="14.923409199112312" />
+      <entry key="M30" value="30.063536355683073" />
+      <entry key="H1" value="67.56721804554708" />
+      <entry key="H2" value="164.84529393546006" />
+      <entry key="H4" value="349.26549424582123" />
+      <entry key="D1" value="808.2924382842468" />
+      <entry key="W1" value="952.1174512022399" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2540838418784243E-19" />
+      <entry key="MS500" value="1.6583084528191432E-4" />
+      <entry key="S2" value="0.11364114829054524" />
+      <entry key="S5" value="0.482373974992405" />
+      <entry key="S10" value="1.1421119757482772" />
+      <entry key="S30" value="2.910914339654503" />
+      <entry key="S60" value="4.486664414967792" />
+      <entry key="M2" value="7.144171470220889" />
+      <entry key="M5" value="13.31457195967753" />
+      <entry key="M10" value="21.82288713277403" />
+      <entry key="M15" value="31.86239502639648" />
+      <entry key="M30" value="79.05521887071613" />
+      <entry key="H1" value="214.2425795528224" />
+      <entry key="H2" value="497.1134472237674" />
+      <entry key="H4" value="954.0035031127475" />
+      <entry key="D1" value="2086.563109331631" />
+      <entry key="W1" value="2455.2955852599407" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MuPnsLxFCdsUtn9XkunFAWaMaA" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectSessionTemplates">
+    <option name="inlineTemplate">
+      <template>
+        <option name="fusionEnabled" value="true" />
+        <option name="fusionTierId" value="balance" />
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelProviderName" value="Ollama" />
+            <option name="modelType" value="byok_id" />
+            <option name="modelValue" value="llama3.2:3b" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="panelTemplate">
+      <template>
+        <option name="fusionEnabled" value="true" />
+        <option name="fusionTierId" value="balance" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="fusion" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showExcludedFiles" value="false" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showScratchesAndConsoles" value="false" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Explyt Spring.FoliowalletApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "terminal"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\ankit\Downloads\foliowallet\foliowallet\src\main\resources\static" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="LATEX_RUN_CONFIGURATION" factoryName="LaTeX configuration factory">
+      <steps>
+        <latexmkCompile id="fe315266-8de8-41b3-bca4-8d3baab84107" />
+        <pdfViewer id="c1d32a6f-659b-42a1-beb7-05489972bf47" />
+      </steps>
+      <method v="2" />
+    </configuration>
+    <configuration name="FoliowalletApplication" type="Spring Boot" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.ankitkumar.foliowallet.FoliowalletApplication" />
+      <module name="foliowallet" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.ankitkumar.foliowallet.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="Spring Boot" factoryName="Spring Boot">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Explyt Spring.FoliowalletApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bd27ece0-1e2b-497c-8f07-9c7e7b424e2a" name="Changes" comment="" />
+      <created>1796197653324</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796197653324</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

@@ -1,6 +1,7 @@
 package com.ankitkumar.foliowallet.controller;
 
 import com.ankitkumar.foliowallet.dto.request.UserRegistrationDto;
+import com.ankitkumar.foliowallet.dto.response.AppUserDto;
 import com.ankitkumar.foliowallet.dto.response.UserRegisterResponseDto;
 import com.ankitkumar.foliowallet.entity.AppUser;
 import com.ankitkumar.foliowallet.service.UserService;
@@ -18,10 +19,8 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/me")
-    public ResponseEntity<AppUser> getMe() {
-
-
-        return ResponseEntity.ok(userService.findMyProfile());
+    public ResponseEntity<AppUserDto> getMe() {
+        return ResponseEntity.ok(userService.findMyProfileDto());
     }
 
     @PostMapping("")

@@ -2,14 +2,12 @@ package com.ankitkumar.foliowallet.controller;
 
 import com.ankitkumar.foliowallet.dto.request.AccountRegistrationDto;
 import com.ankitkumar.foliowallet.dto.response.AccountRegistrationResponseDto;
+import com.ankitkumar.foliowallet.dto.response.AccountResponseDto;
 import com.ankitkumar.foliowallet.service.AccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/account")
@@ -24,5 +22,13 @@ public class AccountController {
 
         return ResponseEntity.ok(accountService.createAccount(accountRegistrationDto));
 
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<AccountResponseDto> getMyAccount(){
+
+        AccountResponseDto accountResponseDto = accountService.getMyAccount();
+
+        return ResponseEntity.ok(accountResponseDto);
     }
 }
